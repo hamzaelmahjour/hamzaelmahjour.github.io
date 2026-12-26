@@ -1,0 +1,87 @@
+---
+title: "Séance 13 : Applications de la projection (version 1)"
+course: algebre3
+description: "Distance à un sous-espace, meilleure approximation, moindres carrés."
+session: 13
+version: 1
+topic: "Applications de la projection"
+---
+? La distance de $x$ au sous-espace $F$ (de dimension finie) est :
+- $d(x,F)=\|p_F(x)\|$
+- $d(x,F)=\langle x,p_F(x)\rangle$
++ $d(x,F)=\|x-p_F(x)\|$
+- $d(x,F)=\|x\|-\|p_F(x)\|$
+> $d(x,F)=\inf_{y\in F}\|x-y\|$, atteint en $y=p_F(x)$.
+@ distance-moindres-carres
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), la distance du point $(1,2,3)$ au plan $x+y+z=0$ vaut :
+- $6$
++ $2\sqrt3$
+- $\sqrt6$
+- $2$
+> Distance d'un point à un plan : $\dfrac{|1+2+3|}{\sqrt{1^2+1^2+1^2}}=\dfrac6{\sqrt3}=2\sqrt3$.
+@ distance-moindres-carres
+
+? Le théorème de meilleure approximation affirme que, pour tout $x$ :
++ $\|x-p_F(x)\|\le\|x-y\|$ pour tout $y\in F$
+- $\|p_F(x)\|\le\|y\|$ pour tout $y\in F$
+- $\|x-p_F(x)\|\ge\|x-y\|$ pour tout $y\in F$
+- $p_F(x)$ est le vecteur de $F$ le plus éloigné de $x$
+> Pour $y\in F$ : $\|x-y\|^2=\|x-p_F(x)\|^2+\|p_F(x)-y\|^2\ge\|x-p_F(x)\|^2$ (Pythagore).
+@ distance-moindres-carres
+
+? Une solution au sens des moindres carrés du système $AX=b$ est une solution de :
+- $A^T\hat X=b$
++ $A^TA\,\hat X=A^Tb$
+- $A\hat X=b$, qui a toujours une solution
+- $AA^T\hat X=b$
+> $A\hat X$ est la projection de $b$ sur $\operatorname{Im}A$ : $b-A\hat X\perp\operatorname{Im}A$, soit $A^T(b-A\hat X)=0$ (équations normales).
+@ distance-moindres-carres
+
+? On cherche la droite $y=ax$ (passant par l’origine) la plus proche, au sens des moindres carrés, des points $(1,1)$, $(2,2)$, $(3,2)$. On trouve $a=$
+- $\dfrac56$
+- $1$
+- $\dfrac{14}{11}$
++ $\dfrac{11}{14}$
+> On minimise $\sum(y_i-ax_i)^2$ : $a=\dfrac{\sum x_iy_i}{\sum x_i^2}=\dfrac{1+4+6}{1+4+9}=\dfrac{11}{14}$.
+@ distance-moindres-carres
+
+? Dans $\mathbb R^2$ (produit scalaire usuel), la distance de $x=(3,1)$ à la droite $\operatorname{Vect}\{(1,1)\}$ vaut :
+- $\sqrt{10}$
++ $\sqrt2$
+- $0$
+- $2$
+> $p(x)=(2,2)$, donc $x-p(x)=(1,-1)$, de norme $\sqrt2$.
+@ distance-moindres-carres
+
+? Si les colonnes de $A$ sont linéairement indépendantes, la matrice de la projection orthogonale sur $\operatorname{Im}A$ est :
++ $A(A^TA)^{-1}A^T$
+- $A^T(AA^T)^{-1}A$
+- $AA^T$
+- $(A^TA)^{-1}$
+> $p(b)=A\hat X=A(A^TA)^{-1}A^Tb$ : la matrice de projection est $A(A^TA)^{-1}A^T$.
+@ distance-moindres-carres
+
+? Pour tout $x$ et tout sous-espace $F$ de dimension finie :
+- $d(x,F)^2=\|x\|^2+\|p_F(x)\|^2$
+- $d(x,F)=\|x\|-\|p_F(x)\|$
+- $d(x,F)^2=\|p_F(x)\|^2-\|x\|^2$
++ $d(x,F)^2=\|x\|^2-\|p_F(x)\|^2$
+> Pythagore : $\|x\|^2=\|p_F(x)\|^2+d(x,F)^2$.
+@ distance-moindres-carres
+
+? Droite des moindres carrés $y=a+bt$ pour les points $(t,y)$ : $(0,1)$, $(1,2)$, $(2,4)$ :
++ $y=\tfrac56+\tfrac32\,t$
+- $y=\tfrac76+\tfrac32\,t$
+- $y=\tfrac56+t$
+- $y=1+\tfrac32\,t$
+> Moyennes $\bar t=1$, $\bar y=\tfrac73$ ; $b=\dfrac{\sum(t_i-\bar t)(y_i-\bar y)}{\sum(t_i-\bar t)^2}=\dfrac32$ et $a=\bar y-b\bar t=\dfrac56$.
+@ distance-moindres-carres
+
+? Soit $A=\begin{pmatrix}1\\1\\1\end{pmatrix}$. La matrice de la projection orthogonale de $\mathbb R^3$ sur $\operatorname{Im}A$ est :
+- $\tfrac1{\sqrt3}\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$
++ $\tfrac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$
+- $\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$
+- $I_3-\tfrac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$
+> $A^TA=3$, donc $A(A^TA)^{-1}A^T=\tfrac13AA^T$, la matrice remplie de $\tfrac13$.
+@ distance-moindres-carres

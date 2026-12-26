@@ -1,0 +1,87 @@
+---
+title: "Séance 5 : Trigonalisation et synthèse (version 2)"
+course: algebre3
+description: "Trigonalisation, matrices nilpotentes et systèmes différentiels."
+session: 5
+version: 2
+topic: "Trigonalisation et synthèse"
+---
+? Soit $A\in\mathcal M_n(\mathbb R)$ dont le polynôme caractéristique est scindé sur $\mathbb R$. Alors $A$ est :
+- nilpotente
++ trigonalisable dans $\mathcal M_n(\mathbb R)$
+- diagonalisable dans $\mathcal M_n(\mathbb R)$
+- inversible
+> Critère de trigonalisation : $\chi_A$ scindé sur $\mathbb R$ $\iff$ $A$ est trigonalisable dans $\mathcal M_n(\mathbb R)$.
+@ trigonalisation
+
+? Toute matrice de $\mathcal M_n(\mathbb R)$ est :
+- diagonalisable dans $\mathcal M_n(\mathbb C)$
+- trigonalisable dans $\mathcal M_n(\mathbb R)$
+- semblable à une matrice diagonale réelle
++ trigonalisable dans $\mathcal M_n(\mathbb C)$
+> Sur $\mathbb C$, $\chi_A$ est toujours scindé. Sur $\mathbb R$ ce n'est pas le cas (par exemple une rotation d'angle $\pi/2$).
+@ trigonalisation
+
+? Si $A=PTP^{-1}$ avec $T$ triangulaire supérieure de coefficients diagonaux $2$, $2$, $-1$, alors :
+- $A=\operatorname{diag}(2,2,-1)$
+- $\chi_A(X)=(X+2)^2(X-1)$
++ $\chi_A(X)=(X-2)^2(X+1)$
+- $\chi_A(X)=(X-2)(X+1)$
+> $\chi_A=\chi_T=(X-2)^2(X+1)$ : les coefficients diagonaux de $T$ sont les valeurs propres.
+@ trigonalisation
+
+? Si $N\in\mathcal M_n(\mathbb C)$ est nilpotente, alors $\operatorname{tr}(N)=$
+- $1$
+- $n$
+- on ne peut rien dire
++ $0$
+> $N$ est semblable à une matrice triangulaire de diagonale nulle : $\operatorname{tr}(N)=0$.
+@ trigonalisation
+
+? La matrice $A=\begin{pmatrix}4&1\\-1&2\end{pmatrix}$ n’est pas diagonalisable. Elle est semblable à :
+- $\begin{pmatrix}3&0\\0&3\end{pmatrix}$
+- $\begin{pmatrix}2&0\\0&4\end{pmatrix}$
++ $\begin{pmatrix}3&1\\0&3\end{pmatrix}$
+- $\begin{pmatrix}4&1\\0&2\end{pmatrix}$
+> $\operatorname{tr}A=6$ et $\det A=8+1=9$ : $\chi_A=(X-3)^2$. $A\neq3I_2$, donc elle est semblable à $\begin{pmatrix}3&1\\0&3\end{pmatrix}$.
+@ trigonalisation
+
+? Si $A$ est trigonalisable de valeurs propres $\lambda_1,\dots,\lambda_n$ (avec multiplicité), alors pour $k\ge1$, $\det(A^k)=$
+- $k\,\lambda_1\cdots\lambda_n$
++ $\lambda_1^k\cdots\lambda_n^k$
+- $\lambda_1^k+\dots+\lambda_n^k$
+- $(\lambda_1+\dots+\lambda_n)^k$
+> $\det(A^k)=(\det A)^k=(\lambda_1\cdots\lambda_n)^k$.
+@ trigonalisation
+
+? Une matrice réelle $A$ de taille $3$ a pour polynôme caractéristique $(X+2)(X^2+4)$. Alors $A$ est :
++ trigonalisable dans $\mathcal M_3(\mathbb C)$ mais pas dans $\mathcal M_3(\mathbb R)$
+- nilpotente
+- trigonalisable dans $\mathcal M_3(\mathbb R)$
+- non trigonalisable dans $\mathcal M_3(\mathbb C)$
+> $X^2+4$ n'a pas de racine réelle : $\chi_A$ n'est pas scindé sur $\mathbb R$, mais il l'est sur $\mathbb C$.
+@ trigonalisation
+
+? Soit $J\in\mathcal M_4(\mathbb R)$ dont tous les coefficients valent $1$. Quelle affirmation est vraie ?
+- $\operatorname{Sp}(J)=\{0,1,4\}$
++ $\operatorname{Sp}(J)=\{0,4\}$ et $J$ est diagonalisable
+- $\operatorname{Sp}(J)=\{1\}$ et $J$ est diagonalisable
+- $\operatorname{Sp}(J)=\{0,4\}$ et $J$ n’est pas diagonalisable
+> $J$ est de rang $1$ : $\dim E_0=3$, et $J(1,1,1,1)^T=4(1,1,1,1)^T$. $3+1=4$ : $J$ est diagonalisable avec $\operatorname{Sp}(J)=\{0,4\}$.
+@ diagonalisation
+
+? Soit $N=\begin{pmatrix}0&2&1\\0&0&0\\0&0&0\end{pmatrix}$. Le plus petit entier $k$ tel que $N^k=0$ est :
+- $1$
+- $4$
+- $3$
++ $2$
+> $N\neq0$ et $N^2=0$ (le produit fait intervenir la deuxième et la troisième ligne, nulles) : l'indice est $2$.
+@ trigonalisation
+
+? Pour résoudre $X^\prime=AX$ avec $A=PTP^{-1}$, $T$ triangulaire supérieure de coefficients diagonaux $\lambda_1,\dots,\lambda_n$, on pose $Y=P^{-1}X$. La dernière composante de $Y$ vérifie :
+- $y_n(t)=y_n(0)\,e^{t}$
+- $y_n(t)=y_n(0)+\lambda_nt$
+- $y_n(t)=y_n(0)\,e^{\lambda_1t}$
++ $y_n(t)=y_n(0)\,e^{\lambda_nt}$
+> La dernière ligne de $Y'=TY$ s'écrit $y_n'=\lambda_ny_n$, d'où $y_n(t)=y_n(0)\,e^{\lambda_nt}$.
+@ trigonalisation

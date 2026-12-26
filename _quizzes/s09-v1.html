@@ -1,0 +1,87 @@
+---
+title: "Séance 9 : Bases orthogonales (version 1)"
+course: algebre3
+description: "Bases orthogonales pour une forme bilinéaire symétrique, procédé de Gram-Schmidt."
+session: 9
+version: 1
+topic: "Bases orthogonales"
+---
+? Soit $\varphi$ une forme bilinéaire symétrique. Deux vecteurs $x$ et $y$ sont $\varphi$-orthogonaux si :
++ $\varphi(x,y)=0$
+- $\varphi(x,x)=\varphi(y,y)$
+- $x$ et $y$ sont colinéaires
+- $q(x+y)=0$
+> Par définition, $x$ et $y$ sont $\varphi$-orthogonaux si $\varphi(x,y)=0$.
+@ bases-orthogonales
+
+? Une base $\mathcal B$ est $\varphi$-orthogonale si et seulement si la matrice de $\varphi$ dans $\mathcal B$ est :
+- triangulaire supérieure
++ diagonale
+- inversible
+- l’identité
+> La matrice a pour coefficients $\varphi(e_i,e_j)$, nuls pour $i\neq j$ exactement quand la base est orthogonale.
+@ bases-orthogonales
+
+? En dimension finie (sur $\mathbb R$ ou $\mathbb C$), toute forme bilinéaire symétrique :
+- admet une base orthogonale seulement si elle est non dégénérée
+- admet une base orthonormée
+- admet une base orthogonale seulement si elle est définie positive
++ admet une base orthogonale
+> Toute forme bilinéaire symétrique admet une base orthogonale (méthode de Gauss), même dégénérée ou non positive. Une base orthonormée n'existe pas toujours.
+@ bases-orthogonales
+
+? Sur $\mathbb R^2$, soit $\varphi(x,y)=x_1y_2+x_2y_1$. Laquelle de ces bases est $\varphi$-orthogonale ?
+- $\big((1,0),(0,1)\big)$
+- $\big((1,2),(2,1)\big)$
+- $\big((1,0),(1,1)\big)$
++ $\big((1,1),(1,-1)\big)$
+> $\varphi\big((1,1),(1,-1)\big)=1\times(-1)+1\times1=0$. Pour la base canonique, $\varphi(e_1,e_2)=1\neq0$.
+@ bases-orthogonales
+
+? Le procédé de Gram-Schmidt s’applique à :
+- une famille déjà orthogonale uniquement
+- une famille liée
+- une famille quelconque, pour toute forme bilinéaire symétrique
++ une famille libre, pour un produit scalaire (forme définie positive)
+> Gram-Schmidt divise par $\|v\|=\sqrt{\langle v,v\rangle}$ : il faut une forme définie positive (un produit scalaire) et une famille libre.
+@ gram-schmidt
+
+? Avec le produit scalaire usuel de $\mathbb R^2$, Gram-Schmidt appliqué à $(v_1,v_2)=\big((1,1),(1,0)\big)$ donne la base orthonormée :
+- $\left(\tfrac1{\sqrt2}(1,1),\ (1,0)\right)$
+- $\left(\tfrac1{\sqrt2}(1,1),\ \tfrac1{\sqrt2}(-1,-1)\right)$
+- $\left((1,0),\ (0,1)\right)$
++ $\left(\tfrac1{\sqrt2}(1,1),\ \tfrac1{\sqrt2}(1,-1)\right)$
+> $e_1=\tfrac1{\sqrt2}(1,1)$ ; $v_2-\langle v_2,e_1\rangle e_1=(1,0)-\tfrac12(1,1)=\tfrac12(1,-1)$, qu'on normalise en $\tfrac1{\sqrt2}(1,-1)$.
+@ gram-schmidt
+
+? Pour une forme $\varphi$ non dégénérée sur $E$ de dimension $n$ et un sous-espace $F$, on a $\dim F^{\perp}=$
+- $n$
+- $n+\dim F$
+- $\dim F$
++ $n-\dim F$
+> Pour $\varphi$ non dégénérée, $\dim F+\dim F^\perp=\dim E$.
+@ bases-orthogonales
+
+? Sur $\mathbb R^2$ muni de $\langle x,y\rangle=2x_1y_1+x_2y_2$, Gram-Schmidt appliqué à $\big((1,0),(1,1)\big)$ donne la base orthonormée :
+- $\left((\tfrac1{\sqrt2},0),\ (\tfrac12,1)\right)$
++ $\left((\tfrac1{\sqrt2},0),\ (0,1)\right)$
+- $\left((\tfrac1{\sqrt2},0),\ (\tfrac1{\sqrt2},1)\right)$
+- $\left((1,0),\ (0,1)\right)$
+> $\|(1,0)\|^2=2$, donc $e_1=(\tfrac1{\sqrt2},0)$ ; $\langle(1,1),e_1\rangle=\sqrt2$, et $(1,1)-\sqrt2\,e_1=(0,1)$, de norme $1$.
+@ gram-schmidt
+
+? Pour $q(x)=x_1^2-x_2^2$ sur $\mathbb R^2$, il existe une base $q$-orthogonale $(e_1,e_2)$ telle que :
+- $q(e_1)=q(e_2)=1$
++ $q(e_1)=1$ et $q(e_2)=-1$
+- $q(e_1)=q(e_2)=0$
+- $q(e_1)=q(e_2)=-1$
+> $q$ est de signature $(1,1)$ : la base canonique est $q$-orthogonale avec $q(e_1)=1$, $q(e_2)=-1$. Deux valeurs de même signe contrediraient la loi d'inertie.
+@ bases-orthogonales
+
+? Si $q=\ell_1^2-\ell_2^2+3\ell_3^2$ avec $\ell_1,\ell_2,\ell_3$ formes linéaires indépendantes, la matrice de $q$ dans la base $q$-orthogonale associée (base duale) est :
+- $\operatorname{diag}(1,-1,-3)$
++ $\operatorname{diag}(1,-1,3)$
+- $\operatorname{diag}(1,1,3)$
+- $I_3$
+> Dans la base duale de $(\ell_1,\ell_2,\ell_3)$, $q$ s'écrit $x_1^2-x_2^2+3x_3^2$ : la matrice est $\operatorname{diag}(1,-1,3)$.
+@ bases-orthogonales

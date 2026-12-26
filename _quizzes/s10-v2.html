@@ -1,0 +1,87 @@
+---
+title: "Séance 10 : Produit scalaire (version 2)"
+course: algebre3
+description: "Produit scalaire, norme, Cauchy-Schwarz, polarisation et parallélogramme."
+session: 10
+version: 2
+topic: "Produit scalaire"
+---
+? Pour un produit scalaire $\langle\cdot,\cdot\rangle$, l’égalité $\langle x,x\rangle=0$ entraîne :
+- $\|x\|=1$
++ $x=0$
+- rien de particulier sur $x$
+- $\langle x,y\rangle=1$ pour tout $y$
+> Le produit scalaire est défini positif : $\langle x,x\rangle=0$ entraîne $x=0$.
+@ produit-scalaire
+
+? Laquelle de ces formes est un produit scalaire sur $\mathbb R^2$ ?
+- $\langle x,y\rangle=2x_1y_1-x_2y_2$
+- $\langle x,y\rangle=x_1y_2$
+- $\langle x,y\rangle=x_1y_1+2x_1y_2+2x_2y_1+x_2y_2$
++ $\langle x,y\rangle=x_1y_1+2x_1y_2+2x_2y_1+5x_2y_2$
+> Sa matrice $\begin{pmatrix}1&2\\2&5\end{pmatrix}$ a $1>0$ et $\det=1>0$ : définie positive. Celle de la troisième forme a $\det=-3<0$.
+@ produit-scalaire
+
+? Pour tout réel $\lambda$ et tout vecteur $x$, $\|\lambda x\|=$
+- $\lambda^2\,\|x\|$
+- $\lambda\,\|x\|$
+- $\|x\|$
++ $|\lambda|\,\|x\|$
+> $\|\lambda x\|=\sqrt{\lambda^2\langle x,x\rangle}=|\lambda|\,\|x\|$.
+@ produit-scalaire
+
+? L’inégalité triangulaire s’écrit :
+- $\|x+y\|\le\|x\|\,\|y\|$
+- $\|x+y\|\ge\|x\|+\|y\|$
+- $\|x+y\|=\|x\|+\|y\|$
++ $\|x+y\|\le\|x\|+\|y\|$
+> Inégalité triangulaire : $\|x+y\|\le\|x\|+\|y\|$ ; elle se déduit de Cauchy-Schwarz.
+@ produit-scalaire
+
+? Il y a égalité dans l’inégalité triangulaire $\|x+y\|\le\|x\|+\|y\|$ si et seulement si :
+- $x$ et $y$ sont colinéaires et de sens contraires
+- $x$ et $y$ sont orthogonaux
++ $x$ et $y$ sont colinéaires et de même sens
+- $x$ et $y$ ont la même norme
+> Égalité $\iff \langle x,y\rangle=\|x\|\,\|y\|$, c'est-à-dire $x$ et $y$ colinéaires et de même sens.
+@ produit-scalaire
+
+? Sur $C([0,1],\mathbb R)$ muni de $\langle f,g\rangle=\int_0^1 f(t)g(t)\,dt$, la norme de $f(t)=t^2$ vaut :
+- $\dfrac1{\sqrt3}$
++ $\dfrac1{\sqrt5}$
+- $\dfrac15$
+- $\dfrac13$
+> $\|f\|^2=\int_0^1t^4\,dt=\tfrac15$, donc $\|f\|=\tfrac1{\sqrt5}$.
+@ produit-scalaire
+
+? Sur $C([-1,1],\mathbb R)$ muni de $\langle f,g\rangle=\int_{-1}^1 f(t)g(t)\,dt$, l’angle entre $f(t)=1$ et $g(t)=t$ est :
+- $\pi/4$
+- $\pi/6$
++ $\pi/2$
+- $\pi/3$
+> $\langle 1,t\rangle=\int_{-1}^1t\,dt=0$ (fonction impaire) : les deux fonctions sont orthogonales, l'angle vaut $\tfrac\pi2$.
+@ produit-scalaire
+
+? Pour un produit scalaire réel, $\|x+y\|^2=$
++ $\|x\|^2+2\langle x,y\rangle+\|y\|^2$
+- $\big(\|x\|+\|y\|\big)^2$
+- $\|x\|^2+\|y\|^2$
+- $\|x\|^2+\langle x,y\rangle+\|y\|^2$
+> Par bilinéarité et symétrie : $\langle x+y,x+y\rangle=\|x\|^2+2\langle x,y\rangle+\|y\|^2$.
+@ produit-scalaire
+
+? On sait que $\|x\|=3$, $\|y\|=4$ et $\|x+y\|=5$. D’après l’identité du parallélogramme, $\|x-y\|=$
+- $7$
+- $1$
++ $5$
+- $\sqrt7$
+> $\|x-y\|^2=2(\|x\|^2+\|y\|^2)-\|x+y\|^2=2(9+16)-25=25$, donc $\|x-y\|=5$.
+@ produit-scalaire
+
+? Sur $\mathcal M_2(\mathbb R)$ muni de $\langle A,B\rangle=\operatorname{tr}(A^TB)$, la norme de $\begin{pmatrix}1&2\\0&2\end{pmatrix}$ vaut :
+- $5$
++ $3$
+- $\sqrt5$
+- $9$
+> $\operatorname{tr}(A^TA)$ est la somme des carrés des coefficients : $1+4+0+4=9$, norme $3$.
+@ produit-scalaire

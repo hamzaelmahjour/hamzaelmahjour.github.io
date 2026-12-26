@@ -1,0 +1,87 @@
+---
+title: "Séance 10 : Produit scalaire (version 1)"
+course: algebre3
+description: "Produit scalaire, norme, Cauchy-Schwarz, polarisation et parallélogramme."
+session: 10
+version: 1
+topic: "Produit scalaire"
+---
+? Un produit scalaire sur un $\mathbb R$-espace vectoriel est :
+- une forme linéaire positive
+- une forme bilinéaire antisymétrique définie positive
++ une forme bilinéaire symétrique définie positive
+- une forme bilinéaire symétrique positive
+> Un produit scalaire réel est une forme bilinéaire, symétrique et définie positive.
+@ produit-scalaire
+
+? Laquelle de ces formes est un produit scalaire sur $\mathbb R^2$ ?
+- $\langle x,y\rangle=x_1y_1-x_2y_2$
+- $\langle x,y\rangle=x_1y_2+x_2y_1$
++ $\langle x,y\rangle=2x_1y_1+x_1y_2+x_2y_1+x_2y_2$
+- $\langle x,y\rangle=x_1y_1$
+> Sa matrice $\begin{pmatrix}2&1\\1&1\end{pmatrix}$ est symétrique avec $2>0$ et $\det=1>0$ : définie positive. Les autres s'annulent ou changent de signe sur des vecteurs non nuls.
+@ produit-scalaire
+
+? La norme associée au produit scalaire est :
+- $\|x\|=|\langle x,x\rangle|^{1/3}$
+- $\|x\|=\langle x,x\rangle^2$
++ $\|x\|=\sqrt{\langle x,x\rangle}$
+- $\|x\|=\langle x,x\rangle$
+> $\|x\|=\sqrt{\langle x,x\rangle}$, bien défini puisque $\langle x,x\rangle\ge0$.
+@ produit-scalaire
+
+? L’inégalité de Cauchy-Schwarz s’écrit :
+- $\|x+y\|\le\|x\|\,\|y\|$
+- $|\langle x,y\rangle|\ge\|x\|\,\|y\|$
+- $|\langle x,y\rangle|\le\|x\|+\|y\|$
++ $|\langle x,y\rangle|\le\|x\|\,\|y\|$
+> Cauchy-Schwarz : $|\langle x,y\rangle|\le\|x\|\,\|y\|$.
+@ produit-scalaire
+
+? Il y a égalité dans l’inégalité de Cauchy-Schwarz si et seulement si :
+- $x$ et $y$ ont la même norme
+- $x$ et $y$ sont orthogonaux
++ $x$ et $y$ sont colinéaires
+- $x=y$
+> Égalité $\iff$ $x$ et $y$ sont colinéaires : le discriminant de $t\mapsto\|x+ty\|^2$ est nul.
+@ produit-scalaire
+
+? Sur $C([0,1],\mathbb R)$ muni de $\langle f,g\rangle=\int_0^1 f(t)g(t)\,dt$, la norme de $f(t)=t$ vaut :
+- $\dfrac1{\sqrt2}$
++ $\dfrac1{\sqrt3}$
+- $\dfrac12$
+- $\dfrac13$
+> $\|f\|^2=\int_0^1t^2\,dt=\tfrac13$, donc $\|f\|=\tfrac1{\sqrt3}$.
+@ produit-scalaire
+
+? Sur $C([0,1],\mathbb R)$ muni de $\langle f,g\rangle=\int_0^1 f(t)g(t)\,dt$, l’angle entre $f(t)=1$ et $g(t)=t$ est :
+- $\pi/4$
+- $\pi/3$
++ $\pi/6$
+- $\pi/2$
+> $\langle f,g\rangle=\tfrac12$, $\|f\|=1$, $\|g\|=\tfrac1{\sqrt3}$ : $\cos\theta=\tfrac{\sqrt3}2$, donc $\theta=\tfrac\pi6$.
+@ produit-scalaire
+
+? L’identité de polarisation (cas réel) s’écrit :
+- $\langle x,y\rangle=\tfrac14\big(\|x+y\|^2+\|x-y\|^2\big)$
+- $\langle x,y\rangle=\|x+y\|^2-\|x\|^2-\|y\|^2$
++ $\langle x,y\rangle=\tfrac14\big(\|x+y\|^2-\|x-y\|^2\big)$
+- $\langle x,y\rangle=\tfrac12\big(\|x+y\|^2-\|x-y\|^2\big)$
+> $\|x+y\|^2-\|x-y\|^2=4\langle x,y\rangle$.
+@ produit-scalaire
+
+? L’identité du parallélogramme s’écrit :
+- $\|x+y\|^2+\|x-y\|^2=2\|x\|\,\|y\|$
+- $\|x+y\|^2+\|x-y\|^2=\|x\|^2+\|y\|^2$
++ $\|x+y\|^2+\|x-y\|^2=2\big(\|x\|^2+\|y\|^2\big)$
+- $\|x+y\|^2+\|x-y\|^2=4\langle x,y\rangle$
+> En développant : $\|x\pm y\|^2=\|x\|^2\pm2\langle x,y\rangle+\|y\|^2$, et les doubles produits s'éliminent dans la somme.
+@ produit-scalaire
+
+? Sur $\mathcal M_2(\mathbb R)$ muni de $\langle A,B\rangle=\operatorname{tr}(A^TB)$, la norme de $I_2$ vaut :
+- $1$
+- $4$
++ $\sqrt2$
+- $2$
+> $\langle I_2,I_2\rangle=\operatorname{tr}(I_2)=2$ : la norme vaut $\sqrt2$ (c'est la racine de la somme des carrés des coefficients).
+@ produit-scalaire

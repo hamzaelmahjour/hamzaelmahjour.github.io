@@ -1,0 +1,87 @@
+---
+title: "Séance 3 : Décomposition des noyaux et Cayley-Hamilton (version 1)"
+course: algebre3
+description: "Décomposition des noyaux, théorème de Cayley-Hamilton, puissances et inverse."
+session: 3
+version: 1
+topic: "Décomposition des noyaux et Cayley-Hamilton"
+---
+? Soit $u\in\mathcal L(E)$ et $P=P_1P_2$ avec $P_1$ et $P_2$ premiers entre eux. Le théorème de décomposition des noyaux affirme :
+- $\ker P(u)=\ker P_1(u)\cap\ker P_2(u)$
++ $\ker P(u)=\ker P_1(u)\oplus\ker P_2(u)$
+- $\ker P(u)=\operatorname{Im}P_1(u)\oplus\operatorname{Im}P_2(u)$
+- $\ker P(u)=\ker P_1(u)\oplus\ker P_2(u)$, même si $P_1$ et $P_2$ ne sont pas premiers entre eux
+> C'est le lemme des noyaux : si $P_1\wedge P_2=1$, la somme $\ker P_1(u)+\ker P_2(u)$ est directe et vaut $\ker(P_1P_2)(u)$. L'hypothèse « premiers entre eux » est indispensable.
+@ decomposition-noyaux
+
+? Le théorème de Cayley-Hamilton affirme que, pour toute $A\in\mathcal M_n(\mathbb K)$ :
+- $\chi_A(A)=I_n$
+- $\chi_A(A)$ est inversible
+- $\chi_A(0)=0$
++ $\chi_A(A)=0$
+> Le théorème de Cayley-Hamilton : le polynôme caractéristique annule la matrice, $\chi_A(A)=0$.
+@ cayley-hamilton
+
+? Soit $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, de polynôme caractéristique $X^2-5X-2$. D’après Cayley-Hamilton :
+- $A^2=-5A+2I_2$
+- $A^2=5A-2I_2$
++ $A^2=5A+2I_2$
+- $A^2=4A+2I_2$
+> $\chi_A(A)=A^2-5A-2I_2=0$, donc $A^2=5A+2I_2$.
+@ cayley-hamilton
+
+? Soit $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, de polynôme caractéristique $X^2-5X-2$. D’après Cayley-Hamilton, on obtient :
++ $A^{-1}=\tfrac12\,(A-5I_2)$
+- $A^{-1}=\tfrac12\,(5I_2-A)$
+- $A^{-1}=2\,(A-5I_2)$
+- $A^{-1}=\tfrac15\,(A-2I_2)$
+> De $A^2-5A=2I_2$ on tire $A(A-5I_2)=2I_2$, donc $A^{-1}=\tfrac12(A-5I_2)$.
+@ cayley-hamilton
+
+? Si $A^2=A$, la décomposition des noyaux appliquée au polynôme $X(X-1)$ donne :
+- $\mathbb K^n=\ker(A-I_n)$
+- $\ker A=\ker(A-I_n)$
+- $\mathbb K^n=\ker A\oplus\ker(A+I_n)$
++ $\mathbb K^n=\ker A\oplus\ker(A-I_n)$
+> $X$ et $X-1$ sont premiers entre eux et $X(X-1)$ annule $A$ : $\mathbb K^n=\ker A\oplus\ker(A-I_n)$.
+@ decomposition-noyaux
+
+? Si $P$ est un polynôme annulateur de $A$ (c’est-à-dire $P(A)=0$), alors toute valeur propre $\lambda$ de $A$ vérifie :
++ $P(\lambda)=0$
+- $P^\prime(\lambda)=0$
+- $P(\lambda)=\lambda$
+- $P(\lambda)\neq 0$
+> Si $AX=\lambda X$ avec $X\neq0$, alors $0=P(A)X=P(\lambda)X$, donc $P(\lambda)=0$.
+@ valeurs-propres
+
+? Soit $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}=2I_2+N$ avec $N^2=0$. Pour $n\ge1$, $A^n=$
+- $\begin{pmatrix}2^n&n\\0&2^n\end{pmatrix}$
++ $\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$
+- $\begin{pmatrix}2^n&n\,2^{n}\\0&2^n\end{pmatrix}$
+- $\begin{pmatrix}2^n&2^{n-1}\\0&2^n\end{pmatrix}$
+> $2I_2$ et $N$ commutent et $N^2=0$, donc par le binôme $A^n=2^nI_2+n\,2^{n-1}N$.
+@ cayley-hamilton
+
+? Soit $A\in\mathcal M_2(\mathbb R)$ avec $\chi_A=(X-1)(X-2)$. En calculant le reste de la division de $X^n$ par $(X-1)(X-2)$, on trouve $A^n=$
++ $(2^n-1)A+(2-2^n)I_2$
+- $2^nA-I_2$
+- $(2^n-1)A+(1-2^n)I_2$
+- $(2^n-2)A+(2^n-1)I_2$
+> $X^n=Q(X)(X-1)(X-2)+aX+b$. En $X=1$ : $a+b=1$ ; en $X=2$ : $2a+b=2^n$. Donc $a=2^n-1$, $b=2-2^n$, et $A^n=aA+bI_2$ par Cayley-Hamilton.
+@ cayley-hamilton
+
+? Soit $A\in\mathcal M_3(\mathbb R)$ avec $\chi_A=X^3-2X^2+X-3$. Alors $A$ est inversible et :
+- $A^{-1}=-\tfrac13\,(A^2-2A+I_3)$
+- $A^{-1}=3\,(A^2-2A+I_3)$
++ $A^{-1}=\tfrac13\,(A^2-2A+I_3)$
+- $A^{-1}=\tfrac13\,(A^2+2A-I_3)$
+> $A^3-2A^2+A-3I_3=0$ donne $A(A^2-2A+I_3)=3I_3$, donc $A^{-1}=\tfrac13(A^2-2A+I_3)$.
+@ cayley-hamilton
+
+? Soit $A\in\mathcal M_3(\mathbb K)$ avec $\chi_A=(X-1)^2(X-3)$. Par Cayley-Hamilton et la décomposition des noyaux :
+- $\mathbb K^3=\ker(A-I_3)\oplus\ker(A-3I_3)$ dans tous les cas
+- $\mathbb K^3=\ker(A-I_3)^2\oplus\ker(A+3I_3)$
++ $\mathbb K^3=\ker(A-I_3)^2\oplus\ker(A-3I_3)$
+- $\mathbb K^3=\ker(A^2-I_3)\oplus\ker(A-3I_3)$
+> $\chi_A=(X-1)^2(X-3)$ annule $A$, et $(X-1)^2$, $X-3$ sont premiers entre eux. Sans hypothèse supplémentaire, $\ker(A-I_3)$ seul peut être trop petit.
+@ decomposition-noyaux

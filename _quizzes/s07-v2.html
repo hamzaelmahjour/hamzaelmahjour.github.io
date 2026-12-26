@@ -1,0 +1,87 @@
+---
+title: "Séance 7 : Formes quadratiques (version 2)"
+course: algebre3
+description: "Formes quadratiques, forme polaire, positivité, vecteurs isotropes."
+session: 7
+version: 2
+topic: "Formes quadratiques"
+---
+? Pour une forme quadratique $q$ et tout vecteur $x$, $q(-x)=$
+- $-q(x)$
++ $q(x)$
+- $q(x)^2$
+- $0$
+> $q(-x)=(-1)^2q(x)=q(x)$ : une forme quadratique est paire.
+@ formes-quadratiques
+
+? La forme polaire $\varphi$ de $q$ s’obtient aussi par :
+- $\varphi(x,y)=\tfrac12\big(q(x+y)-q(x-y)\big)$
+- $\varphi(x,y)=\tfrac14\big(q(x+y)+q(x-y)\big)$
++ $\varphi(x,y)=\tfrac14\big(q(x+y)-q(x-y)\big)$
+- $\varphi(x,y)=q(x+y)-q(x-y)$
+> $q(x+y)-q(x-y)=4\varphi(x,y)$, d'où $\varphi(x,y)=\tfrac14\big(q(x+y)-q(x-y)\big)$.
+@ formes-quadratiques
+
+? Quelle est la matrice (symétrique) de $q(x)=2x_1^2-6x_1x_2+x_2^2$ dans la base canonique de $\mathbb R^2$ ?
+- $\begin{pmatrix}2&-6\\-6&1\end{pmatrix}$
+- $\begin{pmatrix}2&3\\3&1\end{pmatrix}$
+- $\begin{pmatrix}2&-6\\0&1\end{pmatrix}$
++ $\begin{pmatrix}2&-3\\-3&1\end{pmatrix}$
+> Diagonale $(2,1)$ ; le terme croisé $-6x_1x_2$ se partage en deux : $m_{12}=m_{21}=-3$.
+@ formes-quadratiques
+
+? Quelle est la matrice de $q(x,y,z)=x^2-2y^2+3z^2+4xz-2yz$ dans la base canonique de $\mathbb R^3$ ?
+- $\begin{pmatrix}1&0&4\\0&-2&-2\\4&-2&3\end{pmatrix}$
+- $\begin{pmatrix}1&2&0\\2&-2&-1\\0&-1&3\end{pmatrix}$
+- $\begin{pmatrix}1&0&2\\0&-2&1\\2&1&3\end{pmatrix}$
++ $\begin{pmatrix}1&0&2\\0&-2&-1\\2&-1&3\end{pmatrix}$
+> Diagonale $(1,-2,3)$ ; $4xz$ donne $m_{13}=2$, $-2yz$ donne $m_{23}=-1$, pas de terme en $xy$.
+@ formes-quadratiques
+
+? Pour une forme quadratique $q$, $q(2x)=$
++ $4\,q(x)$
+- $q(x)+2$
+- $2\,q(x)$
+- $8\,q(x)$
+> $q(2x)=2^2q(x)=4\,q(x)$.
+@ formes-quadratiques
+
+? Une forme quadratique réelle $q$ est définie négative si :
+- tous les coefficients de sa matrice sont négatifs
+- $q(x)\le0$ pour tout $x$
++ $q(x)<0$ pour tout $x\neq0$
+- $q(x)<0$ pour tout $x$, y compris $x=0$
+> Définie négative : $q(x)<0$ pour tout $x\neq0$ ; c'est-à-dire que $-q$ est définie positive.
+@ formes-quadratiques
+
+? Sur $\mathbb R^2$, la forme $q(x)=4x_1^2+4x_1x_2+x_2^2$ est :
+- négative
+- ni positive ni négative
+- définie positive
++ positive mais non définie
+> $q=(2x_1+x_2)^2\ge0$, nulle par exemple en $(1,-2)$ : positive mais non définie.
+@ formes-quadratiques
+
+? Pour $q(x)=ax_1^2+2bx_1x_2+cx_2^2$ sur $\mathbb R^2$, $q$ est définie négative si et seulement si :
+- $ac-b^2<0$
+- $a<0$ et $ac-b^2<0$
++ $a<0$ et $ac-b^2>0$
+- $a<0$ et $c<0$
+> $q$ est définie négative $\iff -q$ est définie positive $\iff -a>0$ et $(-a)(-c)-b^2>0$, soit $a<0$ et $ac-b^2>0$.
+@ formes-quadratiques
+
+? Soit $q(x)=2x_1^2+2x_1x_2+x_2^2$ sur $\mathbb R^2$. Quelle affirmation est vraie ?
+- $q$ est définie négative
++ $q$ est définie positive
+- $q$ n’est ni positive ni négative
+- $q$ est positive mais non définie
+> $q=(x_1+x_2)^2+x_1^2$, somme de deux carrés de formes indépendantes : définie positive (ou : $a=2>0$ et $ac-b^2=2-1=1>0$).
+@ formes-quadratiques
+
+? Pour $q(x)=x_1^2-x_2^2$ sur $\mathbb R^2$, lequel de ces vecteurs est isotrope ?
+- $(0,1)$
++ $(1,1)$
+- $(1,0)$
+- $(2,1)$
+> $q(1,1)=1-1=0$ : $(1,1)$ est isotrope. Pour les autres, $q$ vaut $-1$, $1$ et $3$.
+@ formes-quadratiques

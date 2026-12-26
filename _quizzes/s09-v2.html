@@ -1,0 +1,87 @@
+---
+title: "Séance 9 : Bases orthogonales (version 2)"
+course: algebre3
+description: "Bases orthogonales pour une forme bilinéaire symétrique, procédé de Gram-Schmidt."
+session: 9
+version: 2
+topic: "Bases orthogonales"
+---
+? Si $e_1$ et $e_2$ sont $\varphi$-orthogonaux ($q$ forme quadratique associée), alors $q(e_1+e_2)=$
++ $q(e_1)+q(e_2)$
+- $q(e_1)+q(e_2)+2$
+- $q(e_1)\,q(e_2)$
+- $0$
+> $q(e_1+e_2)=q(e_1)+2\varphi(e_1,e_2)+q(e_2)$, et $\varphi(e_1,e_2)=0$ : c'est le théorème de Pythagore pour $\varphi$.
+@ bases-orthogonales
+
+? Dans une base $\varphi$-orthogonale $(e_1,\dots,e_n)$, la matrice de $\varphi$ est :
+- une matrice triangulaire quelconque
++ $\operatorname{diag}\big(q(e_1),\dots,q(e_n)\big)$
+- $\operatorname{diag}(1,\dots,1,0,\dots,0)$
+- $I_n$
+> Les termes hors diagonale $\varphi(e_i,e_j)$ sont nuls et les termes diagonaux valent $\varphi(e_i,e_i)=q(e_i)$.
+@ bases-orthogonales
+
+? Pour un produit scalaire, une base orthonormée est :
++ une base orthogonale formée de vecteurs de norme $1$
+- une base orthogonale quelconque
+- une base dont tous les vecteurs sont de norme $1$
+- toujours la base canonique
+> Orthonormée = orthogonale et formée de vecteurs de norme $1$. Des vecteurs de norme $1$ ne sont pas forcément orthogonaux.
+@ gram-schmidt
+
+? Sur $\mathbb R^2$, soit $\varphi(x,y)=x_1y_1-x_2y_2$. Laquelle de ces bases est $\varphi$-orthogonale ?
+- $\big((1,0),(1,1)\big)$
+- $\big((1,1),(1,-1)\big)$
++ $\big((1,2),(2,1)\big)$
+- $\big((1,2),(2,-1)\big)$
+> $\varphi\big((1,2),(2,1)\big)=1\times2-2\times1=0$. Pour $\big((1,2),(2,-1)\big)$ on obtient $2+2=4$.
+@ bases-orthogonales
+
+? Le procédé de Gram-Schmidt appliqué à une famille libre $(v_1,\dots,v_k)$ donne $(e_1,\dots,e_k)$ telle que :
+- $e_1$ est orthogonal à $v_1$
+- $e_j=v_j/\|v_j\|$ pour tout $j$
+- l’égalité des espaces engendrés n’a lieu que pour $j=k$
++ $\operatorname{Vect}(e_1,\dots,e_j)=\operatorname{Vect}(v_1,\dots,v_j)$ pour tout $j$
+> Gram-Schmidt construit $e_j$ à partir de $v_1,\dots,v_j$ seulement : $\operatorname{Vect}(e_1,\dots,e_j)=\operatorname{Vect}(v_1,\dots,v_j)$ à chaque étape.
+@ gram-schmidt
+
+? Avec le produit scalaire usuel de $\mathbb R^2$, Gram-Schmidt appliqué à $(v_1,v_2)=\big((3,4),(1,0)\big)$ donne la base orthonormée :
+- $\left(\tfrac15(3,4),\ \tfrac15(4,3)\right)$
++ $\left(\tfrac15(3,4),\ \tfrac15(4,-3)\right)$
+- $\left(\tfrac15(3,4),\ (1,0)\right)$
+- $\left((1,0),\ (0,1)\right)$
+> $e_1=\tfrac15(3,4)$ ; $(1,0)-\tfrac35\cdot\tfrac15(3,4)=\tfrac1{25}(16,-12)=\tfrac45\cdot\tfrac15(4,-3)$, qu'on normalise en $\tfrac15(4,-3)$.
+@ gram-schmidt
+
+? Soit $\varphi$ non dégénérée sur $E$ de dimension $6$ et $F$ un sous-espace de dimension $4$. Alors $\dim F^{\perp}=$
+- $4$
+- $6$
++ $2$
+- $10$
+> $\dim F^\perp=\dim E-\dim F=6-4=2$.
+@ bases-orthogonales
+
+? Sur $\mathbb R^2$ muni de $\langle x,y\rangle=x_1y_1+3x_2y_2$, Gram-Schmidt appliqué à $\big((1,1),(0,1)\big)$ donne la base orthonormée :
+- $\left((\tfrac1{\sqrt2},\tfrac1{\sqrt2}),\ (-\tfrac1{\sqrt2},\tfrac1{\sqrt2})\right)$
+- $\left((\tfrac12,\tfrac12),\ (0,1)\right)$
+- $\left((\tfrac12,\tfrac12),\ (-\tfrac34,\tfrac14)\right)$
++ $\left((\tfrac12,\tfrac12),\ (-\tfrac{\sqrt3}2,\tfrac{\sqrt3}6)\right)$
+> $\|(1,1)\|^2=1+3=4$, $e_1=(\tfrac12,\tfrac12)$. $\langle(0,1),e_1\rangle=\tfrac32$, $(0,1)-\tfrac32e_1=(-\tfrac34,\tfrac14)$, de norme $\tfrac{\sqrt3}2$ : $e_2=(-\tfrac{\sqrt3}2,\tfrac{\sqrt3}6)$.
+@ gram-schmidt
+
+? Pour $q(x)=2x_1x_2$ sur $\mathbb R^2$, il existe une base $q$-orthogonale $(e_1,e_2)$ telle que :
+- $q(e_1)=q(e_2)=-1$
+- $q(e_1)=q(e_2)=0$
+- $q(e_1)=q(e_2)=1$
++ $q(e_1)=1$ et $q(e_2)=-1$
+> $2x_1x_2=\tfrac12(x_1+x_2)^2-\tfrac12(x_1-x_2)^2$ : signature $(1,1)$. Avec $e_1=\tfrac1{\sqrt2}(1,1)$ et $e_2=\tfrac1{\sqrt2}(1,-1)$, on a $q(e_1)=1$ et $q(e_2)=-1$.
+@ bases-orthogonales
+
+? Si $q=2\ell_1^2+\ell_2^2-\ell_3^2$ avec $\ell_1,\ell_2,\ell_3$ formes linéaires indépendantes, la matrice de $q$ dans la base $q$-orthogonale associée (base duale) est :
+- $\operatorname{diag}(2,1,1)$
+- $I_3$
++ $\operatorname{diag}(2,1,-1)$
+- $\operatorname{diag}(2,-1,-1)$
+> Dans la base duale, $q=2x_1^2+x_2^2-x_3^2$ : la matrice est $\operatorname{diag}(2,1,-1)$.
+@ bases-orthogonales

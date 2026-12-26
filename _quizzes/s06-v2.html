@@ -1,0 +1,87 @@
+---
+title: "Séance 6 : Formes bilinéaires (version 2)"
+course: algebre3
+description: "Formes bilinéaires : matrice, changement de base, symétrie, rang."
+session: 6
+version: 2
+topic: "Formes bilinéaires"
+---
+? Si $\varphi$ est une forme bilinéaire sur $E$, alors pour tout $x\in E$, $\varphi(x,0)=$
+- $\varphi(x,x)$
++ $0$
+- $x$
+- $1$
+> $y\mapsto\varphi(x,y)$ est linéaire, et une application linéaire envoie $0$ sur $0$.
+@ formes-bilineaires
+
+? Laquelle de ces applications de $\mathbb R^2\times\mathbb R^2$ dans $\mathbb R$ est bilinéaire ? (On note $x=(x_1,x_2)$, $y=(y_1,y_2)$.)
+- $\varphi(x,y)=x_1y_1+x_2$
+- $\varphi(x,y)=x_1y_1^2$
+- $\varphi(x,y)=(x_1+y_1)^2$
++ $\varphi(x,y)=2x_1y_1+x_2y_1-x_2y_2$
+> Chaque terme est un produit $x_iy_j$ : bilinéaire. Les autres contiennent un terme sans $y$, un carré $y_1^2$ ou un carré $(x_1+y_1)^2$.
+@ formes-bilineaires
+
+? Dans la base canonique de $\mathbb R^2$, quelle est la matrice de $\varphi(x,y)=x_1y_1-4x_1y_2+2x_2y_1+3x_2y_2$ ?
+- $\begin{pmatrix}1&2\\-4&3\end{pmatrix}$
+- $\begin{pmatrix}1&-4\\-4&3\end{pmatrix}$
++ $\begin{pmatrix}1&-4\\2&3\end{pmatrix}$
+- $\begin{pmatrix}1&-1\\-1&3\end{pmatrix}$
+> Le coefficient $(i,j)$ est celui de $x_iy_j$ : ligne 1 $(1,-4)$, ligne 2 $(2,3)$.
+@ formes-bilineaires
+
+? Soit $M$ la matrice de $\varphi$ dans la base $(e_1,\dots,e_n)$. Le coefficient $M_{ij}$ (ligne $i$, colonne $j$) vaut :
+- $\varphi(e_i,e_i)$
+- $\varphi(e_i+e_j,e_i+e_j)$
+- $\varphi(e_j,e_i)$, même si $\varphi$ n’est pas symétrique
++ $\varphi(e_i,e_j)$
+> Par définition, $M_{ij}=\varphi(e_i,e_j)$. On a $M_{ij}=\varphi(e_j,e_i)$ seulement si $\varphi$ est symétrique.
+@ formes-bilineaires
+
+? Une forme bilinéaire est antisymétrique si et seulement si sa matrice $M$ (dans une base quelconque) vérifie :
+- $\det(M)=0$
+- $M^T=M$
+- $M$ est diagonale
++ $M^T=-M$
+> $\varphi$ est antisymétrique $\iff \varphi(e_j,e_i)=-\varphi(e_i,e_j)$ pour tous $i,j$ $\iff M^T=-M$.
+@ formes-bilineaires
+
+? Deux matrices $M$ et $M^\prime$ représentent la même forme bilinéaire dans deux bases de $E$ si et seulement si :
+- $M^\prime=M$
+- $\det(M^\prime)=\det(M)$
++ il existe $P$ inversible telle que $M^\prime=P^TMP$
+- il existe $P$ inversible telle que $M^\prime=P^{-1}MP$
+> Changement de base pour une forme bilinéaire : $M'=P^TMP$, avec $P$ la matrice de passage (inversible). On dit que $M$ et $M'$ sont congruentes.
+@ formes-bilineaires
+
+? La forme $\varphi$ a pour matrice $M=\begin{pmatrix}2&1\\1&-1\end{pmatrix}$ dans la base canonique. Quelle est sa matrice dans la base $\big((1,0),(1,1)\big)$ ?
+- $\begin{pmatrix}2&1\\1&3\end{pmatrix}$
+- $\begin{pmatrix}2&3\\3&1\end{pmatrix}$
++ $\begin{pmatrix}2&3\\3&3\end{pmatrix}$
+- $\begin{pmatrix}2&3\\1&0\end{pmatrix}$
+> Avec $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ : $MP=\begin{pmatrix}2&3\\1&0\end{pmatrix}$, puis $P^TMP=\begin{pmatrix}2&3\\3&3\end{pmatrix}$.
+@ formes-bilineaires
+
+? Quel est le rang de la forme $\varphi(x,y)=x_1y_1+x_1y_2+x_2y_1+x_2y_2$ sur $\mathbb R^2$ ?
+- $4$
+- $0$
+- $2$
++ $1$
+> $\varphi(x,y)=(x_1+x_2)(y_1+y_2)$, de matrice $\begin{pmatrix}1&1\\1&1\end{pmatrix}$, de rang $1$.
+@ formes-bilineaires
+
+? Si $\varphi$ a pour matrice $M$, la partie symétrique de $\varphi$ (dans la décomposition symétrique + antisymétrique) a pour matrice :
+- $MM^T$
+- $M+M^T$
+- $\tfrac12\left(M-M^T\right)$
++ $\tfrac12\left(M+M^T\right)$
+> $\tfrac12(M+M^T)$ est symétrique, $\tfrac12(M-M^T)$ antisymétrique, et leur somme vaut $M$.
+@ formes-bilineaires
+
+? Une forme bilinéaire symétrique $\varphi$ de matrice $M$ (dans une base de $E$) est non dégénérée si et seulement si :
+- $\operatorname{tr}(M)\neq0$
++ $M$ est inversible
+- $M$ est diagonale
+- $M$ est symétrique
+> $\ker\varphi=\{X : MX=0\}$ quand $M$ est symétrique : $\varphi$ est non dégénérée $\iff \ker M=\{0\} \iff M$ inversible.
+@ formes-bilineaires

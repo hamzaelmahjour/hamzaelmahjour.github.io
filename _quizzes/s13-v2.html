@@ -1,0 +1,87 @@
+---
+title: "Séance 13 : Applications de la projection (version 2)"
+course: algebre3
+description: "Distance à un sous-espace, meilleure approximation, moindres carrés."
+session: 13
+version: 2
+topic: "Applications de la projection"
+---
+? Pour un sous-espace $F$ de dimension finie, $d(x,F)=0$ si et seulement si :
+- $x\in F^\perp$
++ $x\in F$
+- $p_F(x)=0$
+- $x=0$
+> $d(x,F)=\|x-p_F(x)\|=0 \iff x=p_F(x) \iff x\in F$.
+@ distance-moindres-carres
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), la distance du point $(2,1,4)$ au plan $x-y+z=0$ vaut :
+- $\dfrac53$
+- $\sqrt3$
+- $5$
++ $\dfrac{5\sqrt3}3$
+> $\dfrac{|2-1+4|}{\sqrt3}=\dfrac5{\sqrt3}=\dfrac{5\sqrt3}3$.
+@ distance-moindres-carres
+
+? La meilleure approximation de $x$ par un élément de $F$ (de dimension finie) :
+- n’existe pas toujours
+- vaut toujours $0$
+- vaut $x-p_F(x)$
++ existe, est unique et vaut $p_F(x)$
+> $p_F(x)$ est l'unique élément de $F$ qui minimise $\|x-y\|$ : il existe toujours en dimension finie.
+@ distance-moindres-carres
+
+? Si les colonnes de $A$ sont linéairement indépendantes, la solution au sens des moindres carrés de $AX=b$ est :
+- $\hat X=A^{-1}b$, qui existe toujours
+- $\hat X=(AA^T)^{-1}b$
++ $\hat X=(A^TA)^{-1}A^Tb$
+- $\hat X=A^Tb$
+> Colonnes indépendantes $\Rightarrow A^TA$ inversible, et les équations normales $A^TA\hat X=A^Tb$ donnent $\hat X=(A^TA)^{-1}A^Tb$.
+@ distance-moindres-carres
+
+? On cherche la droite $y=ax$ (passant par l’origine) la plus proche, au sens des moindres carrés, des points $(1,2)$, $(2,3)$, $(3,5)$. On trouve $a=$
+- $2$
+- $\dfrac{14}{23}$
+- $\dfrac53$
++ $\dfrac{23}{14}$
+> $a=\dfrac{\sum x_iy_i}{\sum x_i^2}=\dfrac{2+6+15}{1+4+9}=\dfrac{23}{14}$.
+@ distance-moindres-carres
+
+? Dans $\mathbb R^2$ (produit scalaire usuel), la distance de $x=(1,3)$ à la droite $\operatorname{Vect}\{(1,2)\}$ vaut :
+- $\sqrt{10}$
+- $\dfrac75$
++ $\dfrac1{\sqrt5}$
+- $0$
+> $x-p(x)=(1,3)-\left(\tfrac75,\tfrac{14}5\right)=\left(-\tfrac25,\tfrac15\right)$, de norme $\tfrac{\sqrt5}5=\tfrac1{\sqrt5}$.
+@ distance-moindres-carres
+
+? Si les colonnes de $A$ sont linéairement indépendantes, la matrice de la projection orthogonale sur $(\operatorname{Im}A)^\perp$ est :
++ $I-A(A^TA)^{-1}A^T$
+- $A(A^TA)^{-1}A^T$
+- $(A^TA)^{-1}$
+- $I-AA^T$
+> $p_{(\operatorname{Im}A)^\perp}=\mathrm{id}-p_{\operatorname{Im}A}=I-A(A^TA)^{-1}A^T$.
+@ distance-moindres-carres
+
+? On sait que $\|x\|=5$ et $\|p_F(x)\|=3$. Alors $d(x,F)=$
++ $4$
+- $\sqrt{34}$
+- $2$
+- $8$
+> $d(x,F)^2=\|x\|^2-\|p_F(x)\|^2=25-9=16$, donc $d(x,F)=4$.
+@ distance-moindres-carres
+
+? Droite des moindres carrés $y=a+bt$ pour les points $(t,y)$ : $(0,0)$, $(1,1)$, $(2,3)$ :
+- $y=-\tfrac16+t$
++ $y=-\tfrac16+\tfrac32\,t$
+- $y=\tfrac16+\tfrac32\,t$
+- $y=\tfrac32\,t$
+> $\bar t=1$, $\bar y=\tfrac43$ ; $b=\dfrac{(-1)(-\tfrac43)+0+1\cdot\tfrac53}{2}=\dfrac32$ et $a=\tfrac43-\tfrac32=-\tfrac16$.
+@ distance-moindres-carres
+
+? Soit $A=\begin{pmatrix}1\\0\\1\end{pmatrix}$. La matrice de la projection orthogonale de $\mathbb R^3$ sur $\operatorname{Im}A$ est :
+- $I_3-\tfrac12\begin{pmatrix}1&0&1\\0&0&0\\1&0&1\end{pmatrix}$
+- $\begin{pmatrix}1&0&1\\0&0&0\\1&0&1\end{pmatrix}$
++ $\tfrac12\begin{pmatrix}1&0&1\\0&0&0\\1&0&1\end{pmatrix}$
+- $\tfrac1{\sqrt2}\begin{pmatrix}1&0&1\\0&0&0\\1&0&1\end{pmatrix}$
+> $A^TA=2$, donc la projection a pour matrice $\tfrac12AA^T=\tfrac12\begin{pmatrix}1&0&1\\0&0&0\\1&0&1\end{pmatrix}$.
+@ distance-moindres-carres

@@ -31,16 +31,11 @@ layout: default
       </section>
 
       {%- if quizzes.size > 0 or page.legacy_quizzes -%}
-      <section class="course-section" aria-labelledby="h-quiz">
+      <section class="course-section" id="quiz" aria-labelledby="h-quiz">
         <h2 id="h-quiz">S'entraîner</h2>
+        {% include quiz-table.html quizzes=quizzes %}
+        {%- if page.legacy_quizzes -%}
         <ul class="quiz-list">
-          {%- for q in quizzes -%}
-          <li class="quiz-row" data-quiz-key="{{ q.url | relative_url }}">
-            <a href="{{ q.url | relative_url }}">{{ q.title }}</a>
-            {%- if q.description %}<span class="quiz-desc">{{ q.description }}</span>{% endif -%}
-            <span class="quiz-best" hidden></span>
-          </li>
-          {%- endfor -%}
           {%- for l in page.legacy_quizzes -%}
           <li class="quiz-row quiz-legacy">
             <a href="{{ page.folder | append: l.file | relative_url }}">{{ l.label }}</a>
@@ -48,6 +43,7 @@ layout: default
           </li>
           {%- endfor -%}
         </ul>
+        {%- endif -%}
       </section>
       {%- endif -%}
 
