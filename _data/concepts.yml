@@ -333,7 +333,6 @@ determinant-inverse:
     search: déterminant inverse matrice exercices
 polynome-caracteristique:
   label: Polynôme caractéristique
-  cours: /teaching/algebra-3/#s1
   links:
   - site: Exo7
     label: 'Cours : valeurs propres, vecteurs propres'
@@ -346,7 +345,6 @@ polynome-caracteristique:
     search: polynôme caractéristique exercices
 valeurs-propres:
   label: Valeurs propres
-  cours: /teaching/algebra-3/#s1
   links:
   - site: Exo7
     label: 'Cours : valeurs propres, vecteurs propres'
@@ -359,7 +357,6 @@ valeurs-propres:
     search: valeurs propres exercices
 vecteurs-propres:
   label: Vecteurs propres et sous-espaces propres
-  cours: /teaching/algebra-3/#s1
   links:
   - site: Exo7
     label: 'Cours : valeurs propres, vecteurs propres'
@@ -372,7 +369,6 @@ vecteurs-propres:
     search: vecteurs propres sous-espaces propres exercices
 diagonalisation:
   label: Critères de diagonalisabilité
-  cours: /teaching/algebra-3/#s2
   links:
   - site: Exo7
     label: 'Cours : diagonalisation'
@@ -385,7 +381,6 @@ diagonalisation:
     search: diagonalisation exercices
 diagonalisation-pratique:
   label: 'Diagonaliser en pratique : P, D et puissances de A'
-  cours: /teaching/algebra-3/#s2
   links:
   - site: Exo7
     label: 'Cours : diagonalisation'
@@ -398,7 +393,6 @@ diagonalisation-pratique:
     search: diagonaliser une matrice puissance n exercices
 trigonalisation:
   label: Trigonalisation
-  cours: /teaching/algebra-3/#s3
   links:
   - site: Exo7
     label: 'Cours : trigonalisation et réduction de Jordan'
@@ -411,7 +405,6 @@ trigonalisation:
     search: trigonalisation exercices
 cayley-hamilton:
   label: Théorème de Cayley-Hamilton
-  cours: /teaching/algebra-3/#s3
   links:
   - site: Exo7
     label: 'Cours : polynômes d''endomorphismes, Cayley-Hamilton'
@@ -422,3 +415,137 @@ cayley-hamilton:
   - site: Bibmath
     label: Exercices corrigés
     search: théorème de Cayley-Hamilton exercices
+decomposition-noyaux:
+  label: Lemme de décomposition des noyaux
+  links:
+  - site: Exo7
+    label: 'Cours : polynômes d''endomorphismes'
+    url: https://github.com/exo7math/cours-exo7/blob/master/reduc/ch_polyendo.pdf
+  - site: Exo7
+    label: 'Exercices corrigés : réduction (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00121.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: lemme des noyaux exercices
+formes-bilineaires:
+  label: 'Formes bilinéaires : matrice, changement de base, rang'
+  cours: /teaching/algebra-3/#s10
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : formes quadratiques (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00131.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: formes bilinéaires exercices
+formes-quadratiques:
+  label: Formes quadratiques, forme polaire, positivité
+  cours: /teaching/algebra-3/#s11
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : formes quadratiques (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00131.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: formes quadratiques exercices
+reduction-gauss:
+  label: Réduction de Gauss, rang et signature
+  cours: /teaching/algebra-3/#s11
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : formes quadratiques (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00131.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: réduction de Gauss forme quadratique signature
+bases-orthogonales:
+  label: Orthogonalité pour une forme bilinéaire, bases orthogonales
+  cours: /teaching/algebra-3/#s12
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : formes quadratiques (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00131.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: base orthogonale forme quadratique exercices
+gram-schmidt:
+  label: Procédé de Gram-Schmidt
+  cours: /teaching/algebra-3/#s2
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : produit scalaire, espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00110.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: procédé de Gram-Schmidt exercices
+produit-scalaire:
+  label: Produit scalaire, norme, Cauchy-Schwarz
+  cours: /teaching/algebra-3/#s1
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : produit scalaire, espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00110.pdf
+  - site: Exo7
+    label: 'Exercices corrigés : espaces préhilbertiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00128.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: produit scalaire inégalité de Cauchy-Schwarz exercices
+orthogonalite:
+  label: Orthogonalité, bases orthonormées, orthogonal d'un sous-espace
+  cours: /teaching/algebra-3/#s4
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : produit scalaire, espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00110.pdf
+  - site: Exo7
+    label: 'Exercices corrigés : espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00130.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: orthogonal d'un sous-espace base orthonormée exercices
+projection-orthogonale:
+  label: Projection orthogonale
+  cours: /teaching/algebra-3/#s4
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00130.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: projection orthogonale exercices
+distance-moindres-carres:
+  label: Distance à un sous-espace, moindres carrés
+  cours: /teaching/algebra-3/#s4
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00130.pdf
+  - site: Exo7
+    label: 'Exercices corrigés : factorisation QR et moindres carrés'
+    url: http://exo7.emath.fr/ficpdf/fic00027.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: distance à un sous-espace moindres carrés exercices
+symetries-orthogonales:
+  label: Symétries orthogonales et réflexions
+  cours: /teaching/algebra-3/#s5
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00130.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: symétrie orthogonale réflexion exercices
+theoreme-spectral:
+  label: Théorème spectral (matrices symétriques réelles)
+  cours: /teaching/algebra-3/#s9
+  links:
+  - site: Exo7
+    label: 'Exercices corrigés : espaces euclidiens (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00130.pdf
+  - site: Exo7
+    label: 'Exercices corrigés : réduction (J.-L. Rouget)'
+    url: http://exo7.emath.fr/ficpdf/fic00121.pdf
+  - site: Bibmath
+    label: Exercices corrigés
+    search: théorème spectral matrice symétrique réelle exercices

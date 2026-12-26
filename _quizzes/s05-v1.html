@@ -1,0 +1,87 @@
+---
+title: "Séance 5 : Trigonalisation et synthèse (version 1)"
+course: algebre3
+description: "Trigonalisation, matrices nilpotentes et systèmes différentiels."
+session: 5
+version: 1
+topic: "Trigonalisation et synthèse"
+---
+? $A\in\mathcal M_n(\mathbb K)$ est trigonalisable dans $\mathcal M_n(\mathbb K)$ si et seulement si :
+- $A$ est diagonalisable
+- $A$ est inversible
+- $\chi_A$ est à racines simples
++ $\chi_A$ est scindé sur $\mathbb K$
+> C'est le critère de trigonalisation : $A$ est trigonalisable dans $\mathcal M_n(\mathbb K)$ si et seulement si $\chi_A$ est scindé sur $\mathbb K$.
+@ trigonalisation
+
+? Toute matrice de $\mathcal M_n(\mathbb C)$ est :
++ trigonalisable
+- nilpotente
+- diagonalisable
+- inversible
+> Sur $\mathbb C$, tout polynôme est scindé (d'Alembert-Gauss), donc toute matrice est trigonalisable.
+@ trigonalisation
+
+? Si $A=PTP^{-1}$ avec $T$ triangulaire supérieure, les coefficients diagonaux de $T$ sont :
+- les coefficients diagonaux de $A$
+- les racines de $\chi_A^\prime$
+- les coordonnées d’un vecteur propre de $A$
++ les valeurs propres de $A$, comptées avec leur multiplicité
+> $\chi_A=\chi_T=\prod(X-t_{ii})$ : la diagonale de $T$ contient les valeurs propres, avec leur multiplicité.
+@ trigonalisation
+
+? Si $N\in\mathcal M_n(\mathbb C)$ est nilpotente, alors :
+- $\det(N)=1$
++ $\chi_N(X)=X^n$ et $0$ est la seule valeur propre de $N$
+- $N$ est diagonalisable
+- $N=0$
+> Si $N^k=0$, toute valeur propre $\lambda$ vérifie $\lambda^k=0$. Sur $\mathbb C$, $\chi_N$ est scindé avec $0$ comme seule racine : $\chi_N=X^n$.
+@ trigonalisation
+
+? La matrice $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$ n’est pas diagonalisable. Elle est semblable à :
+- $\begin{pmatrix}3&1\\0&1\end{pmatrix}$
+- $\begin{pmatrix}2&0\\0&2\end{pmatrix}$
+- $\begin{pmatrix}1&0\\0&3\end{pmatrix}$
++ $\begin{pmatrix}2&1\\0&2\end{pmatrix}$
+> $\operatorname{tr}A=4$ et $\det A=4$ : $\chi_A=(X-2)^2$. $A\neq2I_2$ n'est pas diagonalisable, et elle est semblable à $\begin{pmatrix}2&1\\0&2\end{pmatrix}$.
+@ trigonalisation
+
+? Si $A$ est trigonalisable de valeurs propres $\lambda_1,\dots,\lambda_n$ (avec multiplicité), alors pour $k\ge1$, $\operatorname{tr}(A^k)=$
+- $(\lambda_1+\dots+\lambda_n)^k$
++ $\lambda_1^k+\dots+\lambda_n^k$
+- $k\,(\lambda_1+\dots+\lambda_n)$
+- $\lambda_1^k\cdots\lambda_n^k$
+> $A^k$ est semblable à $T^k$, triangulaire de diagonale $(\lambda_1^k,\dots,\lambda_n^k)$ : sa trace est $\sum\lambda_i^k$.
+@ trigonalisation
+
+? Une matrice réelle $A$ de taille $3$ a pour polynôme caractéristique $(X-1)(X^2+1)$. Alors $A$ est :
+- trigonalisable dans $\mathcal M_3(\mathbb R)$
+- nilpotente
+- non trigonalisable dans $\mathcal M_3(\mathbb C)$
++ trigonalisable dans $\mathcal M_3(\mathbb C)$ mais pas dans $\mathcal M_3(\mathbb R)$
+> $X^2+1$ n'a pas de racine réelle, donc $\chi_A$ n'est pas scindé sur $\mathbb R$ ; il l'est sur $\mathbb C$.
+@ trigonalisation
+
+? Soit $J=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$. Quelle affirmation est vraie ?
++ $\operatorname{Sp}(J)=\{0,3\}$ et $J$ est diagonalisable
+- $\operatorname{Sp}(J)=\{0,3\}$ et $J$ n’est pas diagonalisable
+- $\operatorname{Sp}(J)=\{1\}$ et $J$ est diagonalisable
+- $\operatorname{Sp}(J)=\{0,1,3\}$
+> $J$ est de rang $1$, donc $\dim E_0=2$ ; $J(1,1,1)^T=3(1,1,1)^T$. On a $2+1=3$ : $J$ est diagonalisable avec $\operatorname{Sp}(J)=\{0,3\}$.
+@ diagonalisation
+
+? Soit $N=\begin{pmatrix}0&1&2\\0&0&3\\0&0&0\end{pmatrix}$. Le plus petit entier $k$ tel que $N^k=0$ est :
+- $2$
+- $1$
+- $4$
++ $3$
+> $N^2=\begin{pmatrix}0&0&3\\0&0&0\\0&0&0\end{pmatrix}\neq0$ et $N^3=0$ : l'indice de nilpotence est $3$.
+@ trigonalisation
+
+? Pour résoudre le système différentiel $X^\prime=AX$ avec $A=PTP^{-1}$ ($T$ triangulaire supérieure), on pose $Y=P^{-1}X$. Alors :
+- $Y^\prime=PTY$
++ $Y^\prime=TY$, que l’on résout en cascade en commençant par la dernière équation
+- $Y^\prime=TY$, que l’on résout en cascade en commençant par la première équation
+- $Y^\prime=T^{-1}Y$
+> $Y'=P^{-1}X'=P^{-1}AX=TP^{-1}X=TY$. La dernière équation ne fait intervenir que $y_n$ : on la résout d'abord, puis on remonte.
+@ trigonalisation

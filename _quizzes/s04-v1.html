@@ -1,0 +1,87 @@
+---
+title: "Séance 4 : Diagonalisation (version 1)"
+course: algebre3
+description: "Critères de diagonalisabilité, calcul de P et D, puissances."
+session: 4
+version: 1
+topic: "Diagonalisation"
+---
+? $A\in\mathcal M_n(\mathbb K)$ est diagonalisable si et seulement si :
+- $A$ est inversible
+- $\chi_A$ est scindé sur $\mathbb K$
++ $\chi_A$ est scindé sur $\mathbb K$ et, pour chaque valeur propre, multiplicité géométrique = multiplicité algébrique
+- $A$ admet $n$ valeurs propres distinctes
+> Critère : $\chi_A$ scindé et $\dim E_\lambda=m_a(\lambda)$ pour chaque valeur propre. Avoir $n$ valeurs propres distinctes est seulement suffisant.
+@ diagonalisation
+
+? Laquelle de ces conditions suffit pour que $A\in\mathcal M_n(\mathbb K)$ soit diagonalisable ?
+- $A$ est inversible
+- $A$ est triangulaire
++ $A$ a $n$ valeurs propres distinctes dans $\mathbb K$
+- $\chi_A$ est scindé sur $\mathbb K$
+> $n$ valeurs propres distinctes donnent $n$ vecteurs propres associés à des valeurs distinctes, donc libres : une base de vecteurs propres.
+@ diagonalisation
+
+? La matrice $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ est :
+- diagonalisable, car elle est triangulaire
++ non diagonalisable, car $\dim E_1=1<2$
+- diagonalisable, car ses valeurs propres sont réelles
+- non diagonalisable, car elle n’est pas inversible
+> Seule valeur propre $1$ (double), mais $A-I_2=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ est de rang $1$ : $\dim E_1=1<2$.
+@ diagonalisation
+
+? Soit $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$. Quel couple $(P,D)$ vérifie $A=PDP^{-1}$ ?
+- $P=\begin{pmatrix}1&2\\1&1\end{pmatrix}$, $D=\begin{pmatrix}3&0\\0&2\end{pmatrix}$
+- $P=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$
+- $P=\begin{pmatrix}1&1\\2&1\end{pmatrix}$, $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$
++ $P=\begin{pmatrix}1&2\\1&1\end{pmatrix}$, $D=\begin{pmatrix}2&0\\0&3\end{pmatrix}$
+> $\chi_A=X^2-5X+6$ : valeurs propres $2$ et $3$. $E_2=\operatorname{Vect}\{(1,1)\}$ et $E_3=\operatorname{Vect}\{(2,1)\}$ ; les colonnes de $P$ suivent l'ordre de $D$.
+@ diagonalisation-pratique
+
+? Pour toute valeur propre $\lambda$, multiplicité géométrique $m_g(\lambda)=\dim E_\lambda$ et multiplicité algébrique $m_a(\lambda)$ vérifient :
+- $m_g(\lambda)+m_a(\lambda)=n$
+- $1\le m_a(\lambda)\le m_g(\lambda)$
+- $m_g(\lambda)=m_a(\lambda)$ toujours
++ $1\le m_g(\lambda)\le m_a(\lambda)$
+> Pour toute valeur propre, $1\le\dim E_\lambda\le m_a(\lambda)$ : l'égalité pour toutes les valeurs propres caractérise la diagonalisabilité.
+@ diagonalisation
+
+? Laquelle de ces matrices est diagonalisable ?
++ $\begin{pmatrix}2&0&1\\0&2&0\\0&0&3\end{pmatrix}$
+- $\begin{pmatrix}3&1&0\\0&3&1\\0&0&3\end{pmatrix}$
+- $\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$
+- $\begin{pmatrix}0&1\\0&0\end{pmatrix}$
+> Pour la première, $A-2I_3$ est de rang $1$, donc $\dim E_2=2=m_a(2)$ et $\dim E_3=1$ : elle est diagonalisable. Les autres ont un sous-espace propre trop petit.
+@ diagonalisation
+
+? La matrice $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ est :
+- non diagonalisable, ni dans $\mathcal M_2(\mathbb R)$ ni dans $\mathcal M_2(\mathbb C)$
+- diagonalisable dans $\mathcal M_2(\mathbb R)$
+- diagonalisable dans $\mathcal M_2(\mathbb R)$ mais pas dans $\mathcal M_2(\mathbb C)$
++ non diagonalisable dans $\mathcal M_2(\mathbb R)$, mais diagonalisable dans $\mathcal M_2(\mathbb C)$
+> $\chi=X^2+1$ n'a pas de racine réelle, mais sur $\mathbb C$ il a deux racines distinctes $\pm i$ : diagonalisable dans $\mathcal M_2(\mathbb C)$.
+@ diagonalisation
+
+? Si $A$ est diagonalisable et n’a qu’une seule valeur propre $\lambda$, alors :
+- $A$ n’est pas inversible
+- $A$ est triangulaire mais pas diagonale
+- $A=0$
++ $A=\lambda I_n$
+> $A=P(\lambda I_n)P^{-1}=\lambda I_n$.
+@ diagonalisation
+
+? Si $A=PDP^{-1}$ avec $D$ diagonale, alors pour tout entier $k\ge1$ :
+- $A^k=D^k$
++ $A^k=PD^kP^{-1}$
+- $A^k=P^kD^kP^{-k}$
+- $A^k=PD^kP$
+> $A^k=(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})=PD^kP^{-1}$ : les $P^{-1}P$ intermédiaires se simplifient.
+@ diagonalisation-pratique
+
+? Si $A^2-3A+2I_n=0$, alors :
+- $A=I_n$ ou $A=2I_n$
++ $A$ est diagonalisable et ses valeurs propres sont parmi $1$ et $2$
+- $A$ est diagonalisable et ses valeurs propres sont exactement $1$ et $2$
+- $A$ n’est pas diagonalisable
+> $X^2-3X+2=(X-1)(X-2)$ est scindé à racines simples et annule $A$ : $A$ est diagonalisable, de valeurs propres parmi $1$ et $2$ (par exemple $A=I_n$ n'a que $1$).
+@ diagonalisation

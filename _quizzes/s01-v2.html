@@ -1,0 +1,87 @@
+---
+title: "Séance 1 : Éléments propres (version 2)"
+course: algebre3
+description: "Valeurs propres, vecteurs propres et sous-espaces propres."
+session: 1
+version: 2
+topic: "Éléments propres"
+---
+? Soit $A=\begin{pmatrix}4&2\\0&-1\end{pmatrix}$. Quelles sont les valeurs propres de $A$ ?
+- $4$ et $2$
+- $2$ et $-1$
+- $-4$ et $1$
++ $4$ et $-1$
+> $A$ est triangulaire : ses valeurs propres sont ses coefficients diagonaux, $4$ et $-1$.
+@ valeurs-propres
+
+? Soit $A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$. Lequel de ces vecteurs est un vecteur propre de $A$ ?
+- $\begin{pmatrix}0\\1\end{pmatrix}$
+- $\begin{pmatrix}2\\1\end{pmatrix}$
+- $\begin{pmatrix}1\\0\end{pmatrix}$
++ $\begin{pmatrix}1\\1\end{pmatrix}$
+> $A\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}4\\4\end{pmatrix}=4\begin{pmatrix}1\\1\end{pmatrix}$ : vecteur propre pour la valeur propre $4$.
+@ vecteurs-propres
+
+? Soit $A\in\mathcal M_n(\mathbb K)$ et $\lambda\in\mathbb K$. Le scalaire $\lambda$ n’est pas valeur propre de $A$ si et seulement si :
+- $A-\lambda I_n$ n’est pas inversible
++ $A-\lambda I_n$ est inversible
+- $\operatorname{tr}(A)\neq\lambda$
+- $\det(A)\neq\lambda$
+> $\lambda$ n'est pas valeur propre $\iff \ker(A-\lambda I_n)=\{0\} \iff A-\lambda I_n$ est inversible.
+@ valeurs-propres
+
+? Un vecteur $X\in\mathbb K^n$ est un vecteur propre de $A$ associé à $\lambda$ si et seulement si :
++ $X\neq0$ et $AX=\lambda X$
+- $X\in\operatorname{Im}(A-\lambda I_n)$
+- $AX=\lambda X$, sans autre condition
+- $X\neq0$ et $AX=X$
+> Un vecteur propre est par définition non nul et vérifie $AX=\lambda X$ (le vecteur nul vérifie toujours $A0=\lambda 0$).
+@ vecteurs-propres
+
+? Soit $A=\begin{pmatrix}2&3\\3&2\end{pmatrix}$. Le sous-espace propre $E_{-1}$ est :
+- $\operatorname{Vect}\left\{\begin{pmatrix}1\\1\end{pmatrix}\right\}$
++ $\operatorname{Vect}\left\{\begin{pmatrix}1\\-1\end{pmatrix}\right\}$
+- $\{0\}$, car $-1$ n’est pas valeur propre
+- $\operatorname{Vect}\left\{\begin{pmatrix}3\\2\end{pmatrix}\right\}$
+> $A+I_2=\begin{pmatrix}3&3\\3&3\end{pmatrix}$, dont le noyau est la droite $x+y=0$ : $E_{-1}=\operatorname{Vect}\{(1,-1)\}$.
+@ vecteurs-propres
+
+? Soit $A=\begin{pmatrix}3&0&0\\0&1&2\\0&2&-2\end{pmatrix}$. Ses valeurs propres sont :
+- $3$, $1$ et $-2$
++ $3$, $2$ et $-3$
+- $3$, $-2$ et $2$
+- $3$, $3$ et $-2$
+> Bloc $\begin{pmatrix}1&2\\2&-2\end{pmatrix}$ : trace $-1$, déterminant $-6$, donc $X^2+X-6=(X-2)(X+3)$. Avec le $3$ isolé : $3$, $2$ et $-3$.
+@ valeurs-propres
+
+? Soit $A=\begin{pmatrix}2&0&0\\0&2&1\\0&0&2\end{pmatrix}$. Quelle est la dimension du sous-espace propre $E_2$ ?
++ $2$
+- $0$
+- $1$
+- $3$
+> $A-2I_3=\begin{pmatrix}0&0&0\\0&0&1\\0&0&0\end{pmatrix}$ est de rang $1$, donc $\dim E_2=3-1=2$.
+@ vecteurs-propres
+
+? On suppose $A$ inversible et $AX=\lambda X$ avec $X\neq0$. Alors :
++ $\lambda\neq0$ et $A^{-1}X=\tfrac1\lambda X$
+- $A^{-1}X=\lambda X$
+- $\lambda=0$
+- $A^{-1}X=-\lambda X$
+> $A$ inversible donne $\lambda\neq0$. En multipliant $AX=\lambda X$ par $A^{-1}$ : $X=\lambda A^{-1}X$, d'où $A^{-1}X=\tfrac1\lambda X$.
+@ valeurs-propres
+
+? Quelles sont les valeurs propres de $T=\begin{pmatrix}-2&7&1\\0&5&4\\0&0&3\end{pmatrix}$ ?
++ $-2$, $5$ et $3$
+- $-2$, $5$ et $-3$
+- $7$, $4$ et $1$
+- $2$, $5$ et $3$
+> $T$ est triangulaire : ses valeurs propres sont $-2$, $5$ et $3$.
+@ valeurs-propres
+
+? On considère $B=\begin{pmatrix}1&-1\\1&1\end{pmatrix}\in\mathcal M_2(\mathbb R)$. Alors :
++ $B$ n’a aucune valeur propre réelle
+- $B$ a pour valeurs propres $1$ et $-1$
+- $0$ est valeur propre de $B$
+- $1$ est l’unique valeur propre de $B$
+> $\chi_B(X)=X^2-2X+2$ a un discriminant $4-8<0$ : pas de valeur propre réelle (les valeurs propres complexes sont $1\pm i$).
+@ valeurs-propres

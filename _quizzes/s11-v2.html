@@ -1,0 +1,87 @@
+---
+title: "Séance 11 : Orthogonalité (version 2)"
+course: algebre3
+description: "Orthogonalité, bases orthonormées, orthogonal d'un sous-espace."
+session: 11
+version: 2
+topic: "Orthogonalité"
+---
+? Dans un espace euclidien, $x\perp y$, $\|x\|=3$ et $\|y\|=4$. Alors $\|x+y\|=$
+- $25$
+- $7$
++ $5$
+- $1$
+> Pythagore : $\|x+y\|^2=9+16=25$, donc $\|x+y\|=5$.
+@ orthogonalite
+
+? Dans un espace euclidien de dimension $n$, une famille orthogonale de vecteurs tous non nuls contient au plus :
++ $n$ vecteurs
+- $2n$ vecteurs
+- une infinité de vecteurs
+- $n-1$ vecteurs
+> Une famille orthogonale de vecteurs non nuls est libre, donc contient au plus $n$ vecteurs.
+@ orthogonalite
+
+? Si $(e_1,\dots,e_n)$ est une base orthonormée de $E$, alors pour tout $x\in E$, $\|x\|^2=$
+- $\left(\sum_{i=1}^n\langle x,e_i\rangle\right)^2$
++ $\sum_{i=1}^n\langle x,e_i\rangle^2$
+- $\sum_{i=1}^n\langle x,e_i\rangle$
+- $\sum_{i=1}^n\|e_i\|^2$
+> Avec $x=\sum\langle x,e_i\rangle e_i$ et l'orthonormalité : $\|x\|^2=\sum\langle x,e_i\rangle^2$ (égalité de Parseval).
+@ orthogonalite
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), pour quelle valeur de $a$ les vecteurs $u=(2,-1,3)$ et $v=(4,a,1)$ sont-ils orthogonaux ?
+- $a=5$
++ $a=11$
+- $a=-5$
+- $a=-11$
+> $\langle u,v\rangle=8-a+3=11-a$, nul pour $a=11$.
+@ orthogonalite
+
+? Laquelle de ces familles est une base orthonormée de $\mathbb R^2$ (produit scalaire usuel) ?
+- $\left((1,2),\ (-2,1)\right)$
+- $\left((1,0),\ \tfrac1{\sqrt2}(1,1)\right)$
++ $\left(\tfrac1{\sqrt5}(1,2),\ \tfrac1{\sqrt5}(-2,1)\right)$
+- $\left(\tfrac1{\sqrt5}(1,2),\ \tfrac1{\sqrt5}(2,1)\right)$
+> $\tfrac1{\sqrt5}(1,2)$ et $\tfrac1{\sqrt5}(-2,1)$ sont de norme $1$ et $\tfrac15(-2+2)=0$. Sans le facteur $\tfrac1{\sqrt5}$, les vecteurs sont de norme $\sqrt5$.
+@ orthogonalite
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), l’orthogonal du plan $P : 2x-y+z=0$ est :
+- la droite $\operatorname{Vect}\{(1,2,0)\}$
+- le plan d’équation $2x-y+z=1$
+- $\{0\}$
++ la droite $\operatorname{Vect}\{(2,-1,1)\}$
+> Le plan $2x-y+z=0$ est l'orthogonal du vecteur normal $(2,-1,1)$ ; son orthogonal est donc la droite $\operatorname{Vect}\{(2,-1,1)\}$.
+@ orthogonalite
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), Gram-Schmidt appliqué à $v_1=(1,0,1)$, $v_2=(1,1,0)$ donne pour deuxième vecteur :
+- $\tfrac1{\sqrt3}(1,1,-1)$
++ $\tfrac1{\sqrt6}(1,2,-1)$
+- $\tfrac1{\sqrt2}(1,1,0)$
+- $\tfrac1{\sqrt6}(1,2,1)$
+> $e_1=\tfrac1{\sqrt2}(1,0,1)$ ; $(1,1,0)-\tfrac12(1,0,1)=(\tfrac12,1,-\tfrac12)$, colinéaire à $(1,2,-1)$, de norme $\sqrt6$ une fois normalisé.
+@ gram-schmidt
+
+? Dans un espace euclidien, si $F\subset G$ sont deux sous-espaces, alors :
+- $F^\perp\subset G^\perp$
+- $F^\perp\subset G$
+- $F^\perp=G^\perp$
++ $G^\perp\subset F^\perp$
+> Un vecteur orthogonal à tout $G$ est en particulier orthogonal à tout $F\subset G$ : $G^\perp\subset F^\perp$. L'inclusion s'inverse.
+@ orthogonalite
+
+? Dans $\mathbb R^5$ muni du produit scalaire usuel, $F$ est un sous-espace de dimension $2$. Alors $\dim F^\perp=$
+- $2$
++ $3$
+- $5$
+- $7$
+> $\dim F^\perp=\dim E-\dim F=5-2=3$.
+@ orthogonalite
+
+? Si $P\in\mathcal M_n(\mathbb R)$ est orthogonale ($P^TP=I_n$), alors :
+- $\det(P)=1$ nécessairement
+- $\det(P)=0$
++ $\det(P)\in\{-1,1\}$
+- $\det(P)>1$
+> $\det(P^TP)=\det(P)^2=\det(I_n)=1$, donc $\det P=\pm1$ ; les deux cas existent (rotations et réflexions).
+@ orthogonalite

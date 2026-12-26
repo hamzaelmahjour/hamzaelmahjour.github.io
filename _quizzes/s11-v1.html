@@ -1,0 +1,87 @@
+---
+title: "Séance 11 : Orthogonalité (version 1)"
+course: algebre3
+description: "Orthogonalité, bases orthonormées, orthogonal d'un sous-espace."
+session: 11
+version: 1
+topic: "Orthogonalité"
+---
+? Dans un espace euclidien, $x\perp y$ si et seulement si (théorème de Pythagore) :
+- $\|x-y\|=0$
+- $\|x+y\|=\|x\|+\|y\|$
++ $\|x+y\|^2=\|x\|^2+\|y\|^2$
+- $\|x+y\|^2=\|x\|^2-\|y\|^2$
+> $\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2$ : l'égalité de Pythagore équivaut à $\langle x,y\rangle=0$.
+@ orthogonalite
+
+? Une famille orthogonale de vecteurs tous non nuls est toujours :
+- orthonormée
++ libre
+- génératrice
+- liée
+> Si $\sum\lambda_ie_i=0$, le produit scalaire avec $e_j$ donne $\lambda_j\|e_j\|^2=0$, donc $\lambda_j=0$ : la famille est libre.
+@ orthogonalite
+
+? Si $(e_1,\dots,e_n)$ est une base orthonormée de $E$, alors tout $x\in E$ s’écrit :
+- $x=\sum_{i=1}^n\|x\|\,e_i$
+- $x=\sum_{i=1}^n\langle x,e_i\rangle^2\,e_i$
+- $x=\sum_{i=1}^n\langle e_i,e_i\rangle\,x$
++ $x=\sum_{i=1}^n\langle x,e_i\rangle\,e_i$
+> En écrivant $x=\sum x_ie_i$ et en prenant le produit scalaire avec $e_j$, on trouve $x_j=\langle x,e_j\rangle$.
+@ orthogonalite
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), pour quelle valeur de $a$ les vecteurs $u=(1,2,-1)$ et $v=(3,a,1)$ sont-ils orthogonaux ?
+- $a=1$
++ $a=-1$
+- $a=2$
+- $a=-2$
+> $\langle u,v\rangle=3+2a-1=2+2a$, nul pour $a=-1$.
+@ orthogonalite
+
+? Laquelle de ces familles est une base orthonormée de $\mathbb R^2$ (produit scalaire usuel) ?
++ $\left(\tfrac15(3,4),\ \tfrac15(-4,3)\right)$
+- $\left(\tfrac1{\sqrt2}(1,1),\ (1,0)\right)$
+- $\left(\tfrac15(3,4),\ \tfrac15(4,3)\right)$
+- $\left((3,4),\ (-4,3)\right)$
+> $\tfrac15(3,4)$ et $\tfrac15(-4,3)$ sont de norme $1$ et $\tfrac1{25}(-12+12)=0$. Sans le facteur $\tfrac15$, les vecteurs sont de norme $5$.
+@ orthogonalite
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), l’orthogonal du plan $P : x+y+z=0$ est :
+- la droite $\operatorname{Vect}\{(1,-1,0)\}$
++ la droite $\operatorname{Vect}\{(1,1,1)\}$
+- le plan d’équation $x+y+z=1$
+- $\{0\}$
+> $P$ est le noyau de la forme $x+y+z$, donc $P^\perp$ est la droite dirigée par le vecteur normal $(1,1,1)$.
+@ orthogonalite
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), Gram-Schmidt appliqué à $v_1=(1,1,0)$, $v_2=(1,0,1)$ donne pour deuxième vecteur :
+- $\tfrac1{\sqrt3}(1,-1,1)$
+- $\tfrac1{\sqrt6}(1,1,2)$
++ $\tfrac1{\sqrt6}(1,-1,2)$
+- $\tfrac1{\sqrt2}(1,0,1)$
+> $e_1=\tfrac1{\sqrt2}(1,1,0)$ ; $v_2-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)$, colinéaire à $(1,-1,2)$, de norme $\sqrt6$ une fois normalisé.
+@ gram-schmidt
+
+? Dans un espace euclidien $E$, pour tout sous-espace $F$ :
+- $(F^\perp)^\perp=E$
+- $(F^\perp)^\perp=\{0\}$
++ $(F^\perp)^\perp=F$
+- $(F^\perp)^\perp=F^\perp$
+> On a $F\subset(F^\perp)^\perp$, et en dimension finie les deux ont la même dimension $n-(n-\dim F)=\dim F$.
+@ orthogonalite
+
+? Dans un espace euclidien $E$, pour tout sous-espace $F$ :
++ $E=F\oplus F^\perp$
+- $E=F\cap F^\perp$
+- $F\subset F^\perp$
+- $F^\perp=E\setminus F$
+> $F\cap F^\perp=\{0\}$ (un vecteur orthogonal à lui-même est nul) et $\dim F+\dim F^\perp=\dim E$ : $E=F\oplus F^\perp$.
+@ orthogonalite
+
+? Si les colonnes de $P\in\mathcal M_n(\mathbb R)$ forment une base orthonormée de $\mathbb R^n$, alors :
+- $\det(P)=0$
++ $P^TP=I_n$, donc $P^{-1}=P^T$
+- $P^2=I_n$
+- $P^T=P$
+> $(P^TP)_{ij}=\langle C_i,C_j\rangle=\delta_{ij}$ pour des colonnes orthonormées : $P^TP=I_n$, donc $P^{-1}=P^T$ ($P$ est orthogonale).
+@ orthogonalite

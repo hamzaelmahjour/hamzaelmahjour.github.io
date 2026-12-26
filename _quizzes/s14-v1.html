@@ -1,0 +1,87 @@
+---
+title: "Séance 14 : Synthèse (version 1)"
+course: algebre3
+description: "Symétries orthogonales, éléments propres des projections, théorème spectral."
+session: 14
+version: 1
+topic: "Synthèse"
+---
+? La symétrie orthogonale par rapport à $F$ s’écrit, avec $p_F$ la projection orthogonale sur $F$ :
+- $s_F=\mathrm{id}-2p_F$
+- $s_F=2p_F$
++ $s_F=2p_F-\mathrm{id}$
+- $s_F=p_F-\mathrm{id}$
+> $s_F$ fixe $F$ et change $F^\perp$ en son opposé : $s_F(x)=p_F(x)-(x-p_F(x))=2p_F(x)-x$.
+@ symetries-orthogonales
+
+? Une symétrie orthogonale $s$ vérifie :
+- $s\circ s=0$
++ $s\circ s=\mathrm{id}$ et $\|s(x)\|=\|x\|$ pour tout $x$
+- $\|s(x)\|=2\|x\|$ pour tout $x$
+- $s\circ s=s$
+> $s\circ s=\mathrm{id}$ (symétrie) et $s$ est une isométrie : $\|s(x)\|=\|x\|$.
+@ symetries-orthogonales
+
+? La réflexion par rapport à l’hyperplan $H=u^\perp$ ($u\neq0$) est :
+- $s(x)=x-\dfrac{\langle x,u\rangle}{\|u\|^2}\,u$
+- $s(x)=x+2\dfrac{\langle x,u\rangle}{\|u\|^2}\,u$
++ $s(x)=x-2\dfrac{\langle x,u\rangle}{\|u\|^2}\,u$
+- $s(x)=2\dfrac{\langle x,u\rangle}{\|u\|^2}\,u-x$
+> La réflexion d'hyperplan $u^\perp$ inverse la composante selon $u$ : $s(x)=x-2\,\dfrac{\langle x,u\rangle}{\|u\|^2}\,u$.
+@ symetries-orthogonales
+
+? Dans $\mathbb R^3$ (produit scalaire usuel), l’image de $(1,2,3)$ par la réflexion par rapport au plan $x+y+z=0$ est :
++ $(-3,-2,-1)$
+- $(-1,0,1)$
+- $(5,6,7)$
+- $(3,2,1)$
+> $u=(1,1,1)$, $\langle v,u\rangle=6$, $\|u\|^2=3$ : $s(v)=v-4u=(-3,-2,-1)$.
+@ symetries-orthogonales
+
+? Dans une base orthonormée, la matrice $S$ d’une symétrie orthogonale vérifie :
+- $S^2=S$
++ $S^T=S$ et $S^2=I_n$
+- $\det(S)=0$
+- $S^T=-S$
+> $S$ est orthogonale ($S^TS=I_n$) et vérifie $S^2=I_n$, d'où $S^T=S^{-1}=S$.
+@ symetries-orthogonales
+
+? Soit $p$ la projection orthogonale sur $F$, avec $\{0\}\neq F\neq E$. Alors :
+- $\operatorname{Sp}(p)=\{1\}$
+- $\operatorname{Sp}(p)=\{-1,1\}$, avec $E_1=F$
+- $\operatorname{Sp}(p)=\{0,1\}$, avec $E_1=F^\perp$ et $E_0=F$
++ $\operatorname{Sp}(p)=\{0,1\}$, avec $E_1=F$ et $E_0=F^\perp$
+> $p(x)=x$ sur $F$ et $p(x)=0$ sur $F^\perp$ : $\operatorname{Sp}(p)=\{0,1\}$, avec $E_1=F$ et $E_0=F^\perp$.
+@ projection-orthogonale, vecteurs-propres
+
+? Soit $s$ la symétrie orthogonale par rapport à $F$, avec $\{0\}\neq F\neq E$. Alors :
+- $\operatorname{Sp}(s)=\{0,2\}$
++ $\operatorname{Sp}(s)=\{-1,1\}$, avec $E_1=F$ et $E_{-1}=F^\perp$
+- $\operatorname{Sp}(s)=\{0,1\}$
+- $\operatorname{Sp}(s)=\{-1,1\}$, avec $E_{-1}=F$ et $E_1=F^\perp$
+> $s=\mathrm{id}$ sur $F$ et $s=-\mathrm{id}$ sur $F^\perp$ : $E_1=F$ et $E_{-1}=F^\perp$.
+@ symetries-orthogonales, vecteurs-propres
+
+? Si $p$ est la projection orthogonale sur un plan de $\mathbb R^3$, alors $\operatorname{tr}(p)=$
+- $1$
+- $0$
++ $2$
+- $3$
+> Dans une base adaptée, $p=\operatorname{diag}(1,1,0)$ : $\operatorname{tr}(p)=2=\dim F$.
+@ projection-orthogonale, valeurs-propres
+
+? Théorème spectral : pour toute matrice symétrique réelle $A$,
+- $A$ est une matrice orthogonale
+- $A$ est diagonalisable, mais ses valeurs propres peuvent être non réelles
+- $A$ n’est diagonalisable que dans $\mathcal M_n(\mathbb C)$
++ il existe $P$ orthogonale et $D$ diagonale réelle telles que $A=PDP^T$
+> Théorème spectral : une matrice symétrique réelle se diagonalise dans une base orthonormée, avec des valeurs propres réelles.
+@ theoreme-spectral
+
+? Dans $\mathbb R^2$ (base canonique), la matrice de la symétrie orthogonale par rapport à la droite $\operatorname{Vect}\{(1,1)\}$ est :
+- $\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$
+- $\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$
+- $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$
++ $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+> $s(x)=2p(x)-x$ avec $p=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ : $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, qui échange les coordonnées.
+@ symetries-orthogonales

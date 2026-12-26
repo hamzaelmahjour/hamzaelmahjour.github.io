@@ -1,0 +1,87 @@
+---
+title: "Séance 4 : Diagonalisation (version 2)"
+course: algebre3
+description: "Critères de diagonalisabilité, calcul de P et D, puissances."
+session: 4
+version: 2
+topic: "Diagonalisation"
+---
+? $A\in\mathcal M_n(\mathbb K)$ est diagonalisable si et seulement si :
++ la somme des dimensions de ses sous-espaces propres vaut $n$
+- $A$ est inversible
+- $\chi_A$ est scindé sur $\mathbb K$
+- $A$ admet $n$ valeurs propres distinctes
+> $A$ est diagonalisable $\iff$ $\mathbb K^n$ est la somme (directe) de ses sous-espaces propres $\iff$ $\sum\dim E_\lambda=n$.
+@ diagonalisation
+
+? Soit $A\in\mathcal M_3(\mathbb R)$ avec $\chi_A=(X-1)(X-2)(X+5)$. Alors $A$ est :
++ diagonalisable dans $\mathcal M_3(\mathbb R)$
+- diagonalisable dans $\mathcal M_3(\mathbb C)$ seulement
+- nécessairement triangulaire
+- non diagonalisable
+> $\chi_A$ a trois racines réelles distinctes : trois valeurs propres distinctes en dimension $3$, donc $A$ est diagonalisable sur $\mathbb R$.
+@ diagonalisation
+
+? La matrice $A=\begin{pmatrix}2&0\\1&2\end{pmatrix}$ est :
+- non diagonalisable, car elle n’est pas inversible
+- diagonalisable, car elle est triangulaire
+- diagonalisable, car ses valeurs propres sont réelles
++ non diagonalisable, car $\dim E_2=1<2$
+> Seule valeur propre $2$ (double), mais $A-2I_2=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ est de rang $1$ : $\dim E_2=1<2$.
+@ diagonalisation
+
+? Soit $A=\begin{pmatrix}-1&6\\-1&4\end{pmatrix}$. Quel couple $(P,D)$ vérifie $A=PDP^{-1}$ ?
++ $P=\begin{pmatrix}3&2\\1&1\end{pmatrix}$, $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$
+- $P=\begin{pmatrix}3&1\\2&1\end{pmatrix}$, $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$
+- $P=\begin{pmatrix}3&2\\1&1\end{pmatrix}$, $D=\begin{pmatrix}2&0\\0&1\end{pmatrix}$
+- $P=\begin{pmatrix}2&3\\1&1\end{pmatrix}$, $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$
+> $\chi_A=X^2-3X+2$ : valeurs propres $1$ et $2$. $E_1=\operatorname{Vect}\{(3,1)\}$ et $E_2=\operatorname{Vect}\{(2,1)\}$, dans l'ordre de $D$.
+@ diagonalisation-pratique
+
+? Si $\lambda$ est une valeur propre simple de $A$ (multiplicité algébrique $1$), alors :
+- $\dim E_\lambda=n$
+- $\dim E_\lambda\ge2$
+- $\dim E_\lambda$ peut valoir $0$
++ $\dim E_\lambda=1$
+> $1\le\dim E_\lambda\le m_a(\lambda)=1$, donc $\dim E_\lambda=1$.
+@ diagonalisation
+
+? Laquelle de ces matrices est diagonalisable ?
+- $\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$
++ $\begin{pmatrix}1&0&2\\0&1&0\\0&0&4\end{pmatrix}$
+- $\begin{pmatrix}0&0\\1&0\end{pmatrix}$
+- $\begin{pmatrix}1&2&0\\0&1&0\\0&0&4\end{pmatrix}$
+> Pour cette matrice, $A-I_3$ est de rang $1$ : $\dim E_1=2=m_a(1)$, et $\dim E_4=1$. Les autres matrices ont un sous-espace propre trop petit.
+@ diagonalisation
+
+? La matrice $\begin{pmatrix}1&-2\\1&-1\end{pmatrix}$ est :
+- non diagonalisable, ni dans $\mathcal M_2(\mathbb R)$ ni dans $\mathcal M_2(\mathbb C)$
+- diagonalisable dans $\mathcal M_2(\mathbb R)$ mais pas dans $\mathcal M_2(\mathbb C)$
+- diagonalisable dans $\mathcal M_2(\mathbb R)$
++ non diagonalisable dans $\mathcal M_2(\mathbb R)$, mais diagonalisable dans $\mathcal M_2(\mathbb C)$
+> $\chi=X^2+1$ (trace $0$, déterminant $1$) : pas de racine réelle, deux racines complexes distinctes $\pm i$.
+@ diagonalisation
+
+? Si $A$ est diagonalisable et que $0$ est sa seule valeur propre, alors :
+- $A=I_n$
+- $A$ est inversible
+- $A$ est nilpotente mais non nulle
++ $A=0$
+> $A=P\cdot 0\cdot P^{-1}=0$ : la seule matrice diagonalisable nilpotente est la matrice nulle.
+@ diagonalisation
+
+? Si $A=PDP^{-1}$ avec $D$ diagonale à coefficients diagonaux non nuls, alors :
+- $A^{-1}=PDP^{-1}$
++ $A^{-1}=PD^{-1}P^{-1}$
+- $A^{-1}=P^{-1}D^{-1}P$
+- $A^{-1}=D^{-1}$
+> $A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}$, et $D^{-1}$ est la diagonale des inverses.
+@ diagonalisation-pratique
+
+? Si $A^2=A$, alors :
+- $A=0$ ou $A=I_n$
++ $A$ est diagonalisable et ses valeurs propres sont parmi $0$ et $1$
+- $A$ est diagonalisable et ses valeurs propres sont exactement $0$ et $1$
+- $A$ n’est pas diagonalisable
+> $X^2-X=X(X-1)$ est scindé à racines simples et annule $A$ : $A$ est diagonalisable (c'est une projection), de valeurs propres parmi $0$ et $1$.
+@ diagonalisation

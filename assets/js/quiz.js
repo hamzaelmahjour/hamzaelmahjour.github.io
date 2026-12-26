@@ -344,10 +344,14 @@
     var intro = [], questions = [], q = null, last = null;
     lines.forEach(function (line) {
       if (/^\s*%/.test(line)) return;                                  // comment
-      var m = line.match(/^([?+\-=~!>])\s(.*)$/) || line.match(/^([?+\-=~!>])$/);
+      var m = line.match(/^([?+\-=~!>@])\s(.*)$/) || line.match(/^([?+\-=~!>@])$/);
       if (m) {
         var mark = m[1], text = m[2] || '';
-        if (mark === '?') { q = { text: text, choices: [], hints: [], expl: [], math: null, words: null }; questions.push(q); last = { kind: 'text' }; return; }
+        if (mark === '?') { q = { text: text, choices: [], hints: [], expl: [], math: null, words: null, tags: [] }; questions.push(q); last = { kind: 'text' }; return; }
+        if (mark === '@') {
+          if (q) q.tags = q.tags.concat(text.split(',').map(function (x) { return x.trim(); }).filter(Boolean));
+          last = null; return;
+        }
         if (!q) { intro.push(line); return; }
         if (mark === '+' || mark === '-') { q.choices.push({ text: text, ok: mark === '+' }); last = { kind: 'choice', i: q.choices.length - 1 }; return; }
         if (mark === '=') { q.math = text; last = null; return; }
@@ -376,10 +380,35 @@
   /* ----- Tiny Markdown: paragraphs, **bold**, *italic*, `code`, links, images.
            Math between $…$ is left untouched for MathJax. ----- */
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // Long inline formulas cannot wrap: split them after top-level "=", "\le", "\ge", "\iff"
+  // so that the browser may break the line there (looks identical when it fits).
+  function breakable(tex) {
+    if (tex.length < 40) return null;
+    var out = [], cur = '', depth = 0, i = 0;
+    while (i < tex.length) {
+      var rest = tex.slice(i), m;
+      if ((m = rest.match(/^\\(left|begin)\b/))) depth++;
+      else if ((m = rest.match(/^\\(right|end)\b/))) depth--;
+      if (rest[0] === '{') depth++;
+      else if (rest[0] === '}') depth--;
+      var rel = depth === 0 && (rest.match(/^(=|\\leq?\b|\\geq?\b|\\iff\b)/) || [])[0];
+      if (rel && cur.trim() && i > 0) { out.push(cur + rel + '{}'); cur = ''; i += rel.length; continue; }
+      var step = m ? m[0].length : 1;
+      cur += tex.substr(i, step); i += step;
+    }
+    if (cur.trim()) out.push(cur);
+    return out.length > 1 ? out : null;
+  }
   function inline(s) {
     var parts = s.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/);
     return parts.map(function (part, i) {
-      if (i % 2) return esc(part);
+      if (i % 2) {
+        if (part[1] !== '$' && part[0] === '$') {
+          var pieces = breakable(part.slice(1, -1));
+          if (pieces) return pieces.map(function (x) { return '<span class="mj-piece">$' + esc(x) + '$</span>'; }).join('<wbr>');
+        }
+        return esc(part);
+      }
       return part
         .replace(/`([^`]+)`/g, function (_, c) { return '<code>' + esc(c) + '</code>'; })
         .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
@@ -452,7 +481,7 @@
   }
 
   function buildQuestion(q, num) {
-    var item = { q: q, first: null, solved: false };
+    var item = { q: q, num: num, first: null, solved: false };
     var box = el('section', 'q'); box.id = 'q' + num;
     box.setAttribute('aria-labelledby', 'q' + num + '-t');
     box.appendChild(el('span', 'q-num', num + ')'));
@@ -584,6 +613,7 @@
       if (ok || revealed) {
         if (!ok) html += expectedHtml();
         if (q.expl.length) html += mdLines(q.expl);
+        else if (!ok && inputs.length) html += '<p>' + (q.type === 'multi' ? 'Les bonnes réponses sont en vert.' : 'La bonne réponse est en vert.') + '</p>';
       }
       fb.innerHTML = html;
       typeset(fb);
@@ -693,15 +723,117 @@
       '<p>' + right + ' bonne' + (right > 1 ? 's' : '') + ' réponse' + (right > 1 ? 's' : '') + ' du premier coup sur ' + real.length + '. ' + msg +
       (best && best.grade > g ? ' Votre meilleure note reste ' + String(best.grade).replace('.', ',') + '/20.' : '') + '</p>' +
       '<p class="actions"><button class="btn btn-primary" type="button" id="quiz-restart">Recommencer le quiz</button></p></div>';
+    var d = diagnose(real);
+    if (d) result.insertAdjacentHTML('beforeend', diagnosisHtml(d));
     result.hidden = false;
+    if (d) {
+      document.getElementById('diag-copy').addEventListener('click', function () {
+        copyText(diagnosisText(d, gs)).then(
+          function () { if (window.siteToast) window.siteToast('Diagnostic copié'); },
+          function () { window.prompt('Copiez le diagnostic :', diagnosisText(d, gs)); });
+      });
+    }
     document.getElementById('quiz-restart').addEventListener('click', function () {
       build();
       window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
     });
   }
 
+
+  /* ======================================================================
+     4. Diagnosis: which concepts were missed, with links to revise them
+     ====================================================================== */
+  var CONCEPTS = {};
+  try {
+    var cEl = document.getElementById('quiz-concepts');
+    if (cEl) CONCEPTS = JSON.parse(cEl.textContent) || {};
+  } catch (e) {}
+  var SITES = { Bibmath: 'bibmath.net', Exo7: 'exo7.emath.fr' };
+
+  function linkUrl(l) {
+    if (l.url) return l.url;
+    var host = SITES[l.site] || l.site;
+    return 'https://www.google.com/search?q=' + encodeURIComponent('site:' + host + ' ' + l.search);
+  }
+  function listNums(nums) {
+    if (nums.length === 1) return 'question ' + nums[0];
+    return 'questions ' + nums.slice(0, -1).join(', ') + ' et ' + nums[nums.length - 1];
+  }
+
+  function diagnose(real) {
+    var by = {}, order = [];
+    real.forEach(function (it) {
+      it.q.tags.forEach(function (t) {
+        if (!by[t]) { by[t] = { id: t, total: 0, miss: 0, nums: [] }; order.push(t); }
+        by[t].total++;
+        if (it.first !== true) { by[t].miss++; by[t].nums.push(it.num); }
+      });
+    });
+    if (!order.length) return null;
+    var stats = order.map(function (t) { return by[t]; });
+    var weak = stats.filter(function (x) { return x.miss > 0; })
+      .sort(function (a, b) { return b.miss / b.total - a.miss / a.total || b.miss - a.miss; });
+    var strong = stats.filter(function (x) { return x.miss === 0; });
+    return { weak: weak, strong: strong };
+  }
+
+  function conceptLabel(id) { return (CONCEPTS[id] && CONCEPTS[id].label) || id; }
+
+  function diagnosisHtml(d) {
+    var h = '<section class="diag" aria-labelledby="diag-h"><h3 id="diag-h">Diagnostic</h3>';
+    if (!d.weak.length) {
+      h += '<p>Aucune lacune détectée : toutes les notions de ce quiz sont acquises du premier coup.</p>';
+    } else {
+      h += '<p class="diag-intro">D’après vos réponses du premier coup, voici les notions à revoir, en commençant par les plus urgentes.</p>';
+      d.weak.forEach(function (w) {
+        var c = CONCEPTS[w.id] || {};
+        var severe = w.miss / w.total >= 0.5;
+        h += '<div class="diag-item ' + (severe ? 'is-severe' : 'is-mild') + '">' +
+          '<h4>' + esc(conceptLabel(w.id)) + ' <span class="diag-level">' + (severe ? 'À retravailler' : 'À consolider') + '</span></h4>' +
+          '<p class="diag-stat">' + w.miss + ' erreur' + (w.miss > 1 ? 's' : '') + ' sur ' + w.total + ' (' + listNums(w.nums) + ')</p>';
+        var links = [];
+        if (c.cours) links.push('<li><span class="diag-site">Cours</span><a href="' + esc(c.cours) + '">La séquence correspondante de mon cours</a></li>');
+        (c.links || []).forEach(function (l) {
+          links.push('<li><span class="diag-site">' + esc(l.site || 'Lien') + '</span><a href="' + esc(linkUrl(l)) + '" target="_blank" rel="noopener">' +
+            esc(l.label || '') + (l.search ? ' (recherche sur le site)' : '') + '</a></li>');
+        });
+        if (links.length) h += '<ul class="diag-links">' + links.join('') + '</ul>';
+        h += '</div>';
+      });
+    }
+    if (d.strong.length) {
+      h += '<p class="diag-strong"><strong>Acquis :</strong> ' + d.strong.map(function (x) { return esc(conceptLabel(x.id)); }).join(', ') + '.</p>';
+    }
+    h += '<p class="actions"><button class="btn btn-small" type="button" id="diag-copy"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copier le diagnostic</button></p>';
+    return h + '</section>';
+  }
+
+  function diagnosisText(d, gradeStr) {
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var lines = ['Diagnostic du quiz « ' + title.trim() + ' » : ' + gradeStr + '/20', location.href, ''];
+    if (!d.weak.length) lines.push('Aucune lacune détectée.');
+    d.weak.forEach(function (w) {
+      var c = CONCEPTS[w.id] || {};
+      lines.push((w.miss / w.total >= 0.5 ? 'À retravailler : ' : 'À consolider : ') + conceptLabel(w.id) + ' (' + w.miss + ' erreur' + (w.miss > 1 ? 's' : '') + ' sur ' + w.total + ')');
+      if (c.cours) lines.push('  - Cours : ' + new URL(c.cours, location.href).href);
+      (c.links || []).forEach(function (l) { lines.push('  - ' + (l.site || '') + ' ' + (l.label || '') + ' : ' + linkUrl(l)); });
+    });
+    if (d.strong.length) { lines.push(''); lines.push('Acquis : ' + d.strong.map(function (x) { return conceptLabel(x.id); }).join(', ')); }
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
   // Exposed for testing in the browser console
-  window.QuizEngine = { parseStudent: parseStudent, answerTex: answerTex, parse: parse, evaluate: evaluate, tex: tex, compileAnswer: compileAnswer, checkMath: checkMath, parseQuiz: parseQuiz, normText: normText };
+  window.QuizEngine = { diagnose: diagnose, parseStudent: parseStudent, answerTex: answerTex, parse: parse, evaluate: evaluate, tex: tex, compileAnswer: compileAnswer, checkMath: checkMath, parseQuiz: parseQuiz, normText: normText };
 
   build();
 })();

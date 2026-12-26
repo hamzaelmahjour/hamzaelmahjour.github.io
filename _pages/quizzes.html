@@ -11,14 +11,9 @@ wide: true
   {%- if qs.size > 0 or c.legacy_quizzes %}
 <section class="quiz-group">
   <h2><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h2>
+  {% include quiz-table.html quizzes=qs %}
+  {%- if c.legacy_quizzes %}
   <ul class="quiz-list">
-    {%- for q in qs -%}
-    <li class="quiz-row" data-quiz-key="{{ q.url | relative_url }}">
-      <a href="{{ q.url | relative_url }}">{{ q.title }}</a>
-      {%- if q.description %}<span class="quiz-desc">{{ q.description }}</span>{% endif -%}
-      <span class="quiz-best" hidden></span>
-    </li>
-    {%- endfor -%}
     {%- for l in c.legacy_quizzes -%}
     <li class="quiz-row quiz-legacy">
       <a href="{{ c.folder | append: l.file | relative_url }}">{{ l.label }}</a>
@@ -26,6 +21,7 @@ wide: true
     </li>
     {%- endfor -%}
   </ul>
+  {%- endif %}
 </section>
   {%- endif -%}
 {%- endfor -%}

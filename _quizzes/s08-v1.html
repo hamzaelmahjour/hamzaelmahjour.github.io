@@ -1,0 +1,87 @@
+---
+title: "Séance 8 : Méthode de Gauss (version 1)"
+course: algebre3
+description: "Réduction de Gauss, rang, signature et loi d'inertie de Sylvester."
+session: 8
+version: 1
+topic: "Méthode de Gauss"
+---
+? La réduction de Gauss d’une forme quadratique $q$ consiste à :
+- calculer le déterminant de la matrice de $q$
++ écrire $q$ comme combinaison linéaire de carrés de formes linéaires linéairement indépendantes
+- chercher les vecteurs propres de la matrice de $q$
+- échelonner la matrice de $q$ par opérations sur les lignes uniquement
+> La méthode de Gauss écrit $q=\sum\alpha_i\ell_i^2$ avec des formes linéaires $\ell_i$ indépendantes ; on en lit le rang et la signature.
+@ reduction-gauss
+
+? Réduction de Gauss de $q(x,y)=x^2+4xy+5y^2$ :
+- $(x+2y)^2+5y^2$
++ $(x+2y)^2+y^2$
+- $(x+4y)^2-11y^2$
+- $(x+2y)^2-y^2$
+> $x^2+4xy=(x+2y)^2-4y^2$, donc $q=(x+2y)^2+y^2$.
+@ reduction-gauss
+
+? Réduction de Gauss de $q(x,y)=x^2+2xy-3y^2$ :
+- $(x+y)^2-3y^2$
+- $(x-y)^2-4y^2$
+- $(x+y)^2-2y^2$
++ $(x+y)^2-4y^2$
+> $x^2+2xy=(x+y)^2-y^2$, donc $q=(x+y)^2-4y^2$.
+@ reduction-gauss
+
+? On note $(p,r)$ la signature : $p$ carrés positifs et $r$ carrés négatifs. Quelle est la signature de $q(x,y)=x^2+2xy-3y^2$ ?
+- $(1,0)$
+- $(2,0)$
++ $(1,1)$
+- $(0,2)$
+> $q=(x+y)^2-(2y)^2$ : un carré positif et un carré négatif, signature $(1,1)$.
+@ reduction-gauss
+
+? Sans terme carré, on utilise une identité du type :
+- $xy=(x+y)^2-(x-y)^2$
++ $xy=\tfrac14(x+y)^2-\tfrac14(x-y)^2$
+- $xy=\tfrac14(x+y)^2+\tfrac14(x-y)^2$
+- $xy=\tfrac12(x+y)^2-\tfrac12(x-y)^2$
+> $(x+y)^2-(x-y)^2=4xy$, donc $xy=\tfrac14(x+y)^2-\tfrac14(x-y)^2$.
+@ reduction-gauss
+
+? Réduction de Gauss de $q(x,y,z)=x^2+2xy+2xz+2y^2+4yz+3z^2$ :
++ $(x+y+z)^2+(y+z)^2+z^2$
+- $(x+y+z)^2+y^2+2z^2$
+- $(x+y+z)^2+(y+z)^2-z^2$
+- $(x+y+z)^2+(y+2z)^2+z^2$
+> $(x+y+z)^2$ contient $x^2+2xy+2xz+y^2+2yz+z^2$ ; il reste $y^2+2yz+2z^2=(y+z)^2+z^2$.
+@ reduction-gauss
+
+? D’après $q=(x+y+z)^2+(y+z)^2+z^2$ sur $\mathbb R^3$, la forme $q$ est :
+- non dégénérée de signature $(1,2)$
+- de signature $(2,1)$
+- positive de rang $2$
++ définie positive, de rang $3$ et de signature $(3,0)$
+> Trois carrés positifs de formes linéaires indépendantes en dimension $3$ : rang $3$, signature $(3,0)$, donc définie positive.
+@ reduction-gauss
+
+? Le rang d’une forme quadratique est égal :
+- au nombre de carrés affectés d’un coefficient positif
+- au nombre de variables
+- au nombre de coefficients non nuls de sa matrice
++ au nombre de carrés (de formes linéaires indépendantes) dans une réduction de Gauss
+> Le rang est le nombre de carrés de formes linéaires indépendantes dans une réduction de Gauss ; c'est aussi le rang de la matrice de $q$.
+@ reduction-gauss
+
+? La loi d’inertie de Sylvester affirme que :
+- les formes linéaires obtenues par la méthode de Gauss sont uniques
++ la signature ne dépend pas de la décomposition en carrés choisie
+- la signature dépend de la décomposition choisie
+- toute forme quadratique est définie positive ou définie négative
+> Le nombre de carrés positifs et le nombre de carrés négatifs ne dépendent pas de la décomposition choisie (loi d'inertie de Sylvester).
+@ reduction-gauss
+
+? Soit $q(x,y,z)=x^2-2xy+y^2-z^2$ sur $\mathbb R^3$. Quelle affirmation est vraie ?
+- $q=(x-y)^2-z^2$, de rang $3$
++ $q=(x-y)^2-z^2$, de rang $2$ et de signature $(1,1)$
+- $q=(x+y)^2-z^2$, de rang $2$ et de signature $(1,1)$
+- $q=(x-y)^2+z^2$, de rang $2$
+> $x^2-2xy+y^2=(x-y)^2$, donc $q=(x-y)^2-z^2$ : deux carrés indépendants (rang $2$), un positif et un négatif.
+@ reduction-gauss

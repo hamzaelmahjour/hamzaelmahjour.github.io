@@ -1,0 +1,87 @@
+---
+title: "Séance 2 : Polynôme caractéristique (version 1)"
+course: algebre3
+description: "Polynôme caractéristique, trace, déterminant et multiplicités."
+session: 2
+version: 1
+topic: "Polynôme caractéristique"
+---
+? On note $\chi_A(X)=\det(XI_n-A)$. Pour $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, on a $\chi_A(X)=$
++ $X^2-5X-2$
+- $X^2-5X+2$
+- $X^2-4X-2$
+- $X^2+5X-2$
+> $\operatorname{tr}A=5$ et $\det A=4-6=-2$, donc $\chi_A(X)=X^2-5X-2$.
+@ polynome-caracteristique
+
+? Pour $A\in\mathcal M_2(\mathbb K)$, avec $\chi_A(X)=\det(XI_2-A)$ :
++ $\chi_A(X)=X^2-\operatorname{tr}(A)\,X+\det(A)$
+- $\chi_A(X)=X^2-\operatorname{tr}(A)\,X-\det(A)$
+- $\chi_A(X)=X^2-\det(A)\,X+\operatorname{tr}(A)$
+- $\chi_A(X)=X^2+\operatorname{tr}(A)\,X+\det(A)$
+> $\det\begin{pmatrix}X-a&-b\\-c&X-d\end{pmatrix}=X^2-(a+d)X+(ad-bc)=X^2-\operatorname{tr}(A)\,X+\det(A)$.
+@ polynome-caracteristique
+
+? Pour $A\in\mathcal M_n(\mathbb K)$, $\chi_A(X)=\det(XI_n-A)$ est unitaire de degré $n$. Son coefficient de $X^{n-1}$ vaut :
+- $\operatorname{tr}(A)$
++ $-\operatorname{tr}(A)$
+- $(-1)^n\det(A)$
+- $\det(A)$
+> En développant $\det(XI_n-A)$, le terme en $X^{n-1}$ vient du produit des termes diagonaux $\prod(X-a_{ii})$ : son coefficient est $-\sum a_{ii}=-\operatorname{tr}(A)$.
+@ polynome-caracteristique
+
+? Avec $\chi_A(X)=\det(XI_n-A)$, le coefficient constant $\chi_A(0)$ vaut :
+- $\det(A)$
++ $(-1)^n\det(A)$
+- $-\operatorname{tr}(A)$
+- $0$
+> $\chi_A(0)=\det(-A)=(-1)^n\det(A)$.
+@ polynome-caracteristique
+
+? Soit $A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&5\end{pmatrix}$. Quelle est la multiplicité algébrique de la valeur propre $2$ ?
+- $3$
++ $2$
+- $1$
+- $0$
+> $A$ est triangulaire de diagonale $(2,2,5)$ : $\chi_A=(X-2)^2(X-5)$, donc $2$ est de multiplicité algébrique $2$.
+@ polynome-caracteristique
+
+? Quelle affirmation est vraie ?
++ Deux matrices semblables ont le même polynôme caractéristique.
+- Pour toute matrice $A$, $\chi_{A^T}=-\chi_A$.
+- Deux matrices qui ont le même polynôme caractéristique sont semblables.
+- Pour toutes matrices $A,B$, $\chi_{A+B}=\chi_A+\chi_B$.
+> Si $B=P^{-1}AP$, alors $\det(XI_n-B)=\det\big(P^{-1}(XI_n-A)P\big)=\det(XI_n-A)$. La réciproque est fausse : $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $0$ ont le même polynôme caractéristique.
+@ polynome-caracteristique
+
+? Soit $A=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$. Alors $\chi_A(X)=\det(XI_3-A)=$
+- $X^3+1$
+- $X^3-3X+1$
++ $X^3-1$
+- $X^3-X$
+> En développant, $\det\begin{pmatrix}X&-1&0\\0&X&-1\\-1&0&X\end{pmatrix}=X^3-1$.
+@ polynome-caracteristique
+
+? Les valeurs propres complexes $\lambda_1,\dots,\lambda_n$ de $A$, comptées avec multiplicité, vérifient :
+- $\sum\lambda_i=\operatorname{tr}(A)$ et $\prod\lambda_i=\operatorname{tr}(A)^n$
+- $\sum\lambda_i=0$ et $\prod\lambda_i=\det(A)$
++ $\sum\lambda_i=\operatorname{tr}(A)$ et $\prod\lambda_i=\det(A)$
+- $\sum\lambda_i=\det(A)$ et $\prod\lambda_i=\operatorname{tr}(A)$
+> $\chi_A$ est scindé sur $\mathbb C$ : $\chi_A=\prod(X-\lambda_i)$. On identifie le coefficient de $X^{n-1}$ (trace) et le coefficient constant (déterminant).
+@ valeurs-propres
+
+? $A\in\mathcal M_3(\mathbb R)$ a pour valeurs propres $1$ et $2$, avec $\operatorname{tr}(A)=6$ et $\det(A)=6$. Sa troisième valeur propre est :
+- $6$
+- $\tfrac12$
+- $4$
++ $3$
+> $1+2+\lambda=\operatorname{tr}A=6$ donne $\lambda=3$, et on vérifie $1\times2\times3=6=\det A$.
+@ valeurs-propres
+
+? Soit $A\in\mathcal M_3(\mathbb R)$ avec $\chi_A(X)=(X-1)^2(X+3)$. Que peut-on dire de $\dim E_1$ ?
+- $\dim E_1$ peut valoir $0$
+- $\dim E_1=2$ nécessairement
+- $\dim E_1=3$
++ $1\le\dim E_1\le 2$
+> $1$ est valeur propre double : $1\le\dim E_1\le m_a(1)=2$. Les deux valeurs sont possibles selon la matrice.
+@ vecteurs-propres

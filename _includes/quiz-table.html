@@ -1,0 +1,43 @@
+{%- comment -%}
+  Quizzes of one course. Param: quizzes (array).
+  Quizzes with `session:` in their front matter are shown as a table, one row per
+  session, with a button per version (`version: 1`, `version: 2`…).
+  The other quizzes are listed below.
+{%- endcomment -%}
+{%- assign qt_sess = include.quizzes | where_exp: "q", "q.session" | sort: "session" -%}
+{%- assign qt_free = include.quizzes | where_exp: "q", "q.session == nil" -%}
+{%- if qt_sess.size > 0 -%}
+{%- assign qt_groups = qt_sess | group_by: "session" -%}
+<table class="quiz-sessions">
+  <thead><tr><th scope="col">Séance</th><th scope="col">Thème</th>
+  {%- assign qt_vmax = qt_sess | map: "version" | uniq | sort -%}
+  {%- for v in qt_vmax %}<th scope="col" class="qs-v">Version {{ v }}</th>{% endfor -%}
+  </tr></thead>
+  <tbody>
+  {%- for g in qt_groups -%}
+    {%- assign g_items = g.items | sort: "version" -%}
+    {%- assign g_first = g_items | first -%}
+    <tr>
+      <td class="qs-num">S{{ g.name }}</td>
+      <td class="qs-topic">{{ g_first.topic | default: g_first.title }}{% if g_first.description %}<span class="qs-desc">{{ g_first.description }}</span>{% endif %}</td>
+      {%- for v in qt_vmax -%}
+        {%- assign q = g_items | where: "version", v | first -%}
+        <td class="qs-v">{% if q %}<span data-quiz-key="{{ q.url | relative_url }}"><a href="{{ q.url | relative_url }}" aria-label="Séance {{ g.name }}, version {{ v }}">V{{ v }}</a><span class="quiz-best" hidden></span></span>{% endif %}</td>
+      {%- endfor -%}
+    </tr>
+  {%- endfor -%}
+  </tbody>
+</table>
+{%- endif -%}
+{%- if qt_free.size > 0 -%}
+{%- if qt_sess.size > 0 %}<h3 class="quiz-sub">Autres quiz</h3>{% endif -%}
+<ul class="quiz-list">
+  {%- for q in qt_free -%}
+  <li class="quiz-row" data-quiz-key="{{ q.url | relative_url }}">
+    <a href="{{ q.url | relative_url }}">{{ q.title }}</a>
+    {%- if q.description %}<span class="quiz-desc">{{ q.description }}</span>{% endif -%}
+    <span class="quiz-best" hidden></span>
+  </li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}
